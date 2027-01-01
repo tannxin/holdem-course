@@ -1,0 +1,7 @@
+{
+  "name": "holdem-course",
+  "private": true,
+  "engines": { "node": ">=22.12" },
+  "scripts": { "build": "node reader/build.cjs", "test": "node reader/build.cjs --check" },
+  "devDependencies": { "marked": "17.0.5" }
+}
