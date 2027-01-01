@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>从一手牌开始 · 德州扑克的数学与决策</title>
-<meta name="description" content="用同一手 A♠ Q♠ 学习无限注德州扑克，从发牌、组合和数学推导读到心理战。含 21 章与 100 道练习。">
+<meta name="description" content="从一手牌认识德州扑克术语，学会读牌、算账和分析对手。含分类词表、21 章与 100 道练习。">
 <style>/* 英文与数字先匹配 Times New Roman，汉字由系统宋体排印。 */
 :root{
   --book:"Times New Roman","SimSun","宋体","Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC",serif;
@@ -36,7 +36,7 @@ aside{padding:0 20px 60px 25px;position:sticky;top:61px;overflow:auto;overscroll
 #find::placeholder{color:var(--muted)}
 nav h3{font-size:15px;letter-spacing:.01em;margin:22px 6px 6px}
 nav a,#results a{display:flex;align-items:baseline;padding:6px 7px;gap:7px;text-decoration:none}
-nav a b{font-size:15px;font-weight:400;color:var(--muted);flex:0 0 19px}
+nav a b{font-size:15px;font-weight:400;color:var(--muted);flex:0 0 auto;min-width:19px}
 nav a[aria-current]{box-shadow:inset 2px 0 var(--ink);font-weight:bold}
 #results a{display:block;border-bottom:1px solid var(--line);font-weight:bold;padding:11px 4px}
 #results small{display:block;font-weight:400;color:var(--muted);overflow-wrap:anywhere;font-size:14px}
@@ -105,6 +105,28 @@ button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--i
 .payoffs b{font-weight:400}
 .payoffs .best{box-shadow:inset 2px 0;font-weight:bold}
 .payoffs .best b{font-weight:bold}
+article[data-page="00"] h2{scroll-margin-top:85px;display:flex;align-items:baseline;justify-content:space-between;gap:.6em}
+article[data-page="00"] h2 a{font-size:.6em;font-weight:400;white-space:nowrap}
+article[data-page="00"] td:first-child{width:30%;overflow-wrap:anywhere}
+article[data-page="00"] td:last-child,article[data-page="00"] th:last-child{white-space:nowrap;width:1%}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7.5em,100%),1fr));list-style:none;padding:0;gap:.45em .6em}
+.topics li{padding:0;margin:0}
+body:has(dialog[open]){overflow:hidden}
+#dictionary{color:var(--ink);background:white;border:1px solid;padding:1.15em 1.35em;width:min(600px,92vw);max-height:85dvh;max-width:none;font-size:var(--size);line-height:1.65}
+#dictionary[open]{display:flex;flex-direction:column}
+#dictionary::backdrop{background:#0005}
+.dictbar{display:flex;justify-content:space-between;align-items:center}
+.dictbar label{font-size:1.16em;font-weight:bold}
+#dismiss{font-size:.9em;padding-right:0}
+#word{appearance:none;font:inherit;padding:.3em .15em;border:0;border-bottom:1px solid;border-radius:0;width:100%;min-height:2.25em;background:white;margin:.6em 0 0}
+#find::-webkit-search-cancel-button,#word::-webkit-search-cancel-button{filter:grayscale(1)}
+#matches{font-size:.87em;color:var(--muted);margin:.7em 0}
+#definitions{overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;overflow-wrap:anywhere}
+#definitions section{padding:.75em .45em .75em 0;border-top:1px solid var(--line)}
+#definitions p{margin:.2em 0}
+#definitions a{font-size:.89em}
+#definitions button{margin-right:.6em;padding:.18em .2em;text-decoration:underline;text-underline-offset:.25em}
+#definitions>a{display:block;padding:.8em .15em .25em}
 @media(max-width:920px){
 .layout{display:block}
 #menu{display:block;padding:6px 0}
@@ -137,8 +159,22 @@ h2{font-size:1.25em}
 #resume{display:block;margin:10px 0 0}
 #resume[hidden]{display:none}
 }
+@media(max-width:680px){
+article[data-page="00"] .table{font-size:1em}
+article[data-page="00"] thead{display:none}
+article[data-page="00"] tbody tr{display:grid;grid-template-columns:1fr auto;gap:.22em .8em;padding:.8em 0}
+article[data-page="00"] td{min-width:0;padding:0}
+article[data-page="00"] td:first-child{width:auto;font-weight:bold;grid-column:1}
+article[data-page="00"] td:last-child{font-size:.9em;text-align:right;grid-area:1/2;width:auto}
+article[data-page="00"] td:nth-child(2){grid-column:1/-1}
+#dictionary{font-size:max(16px,calc(var(--size) - 1px));padding:1em}
+}
+@media(max-width:375px){
+.bar{padding:0 3%;gap:10px}
+.controls button{padding:5px}
+}
 @media print{
-header,aside,footer,#shade,.lab,.decide{display:none!important}
+header,aside,footer,#shade,.lab,.decide,dialog[open],article[data-page="00"] h2 a{display:none!important}
 .layout{display:block}main{padding:0}article{font-size:11pt}
 h1,h2,h3{break-after:avoid}tr,pre{break-inside:avoid}
 pre{white-space:pre-wrap}a{color:inherit}
@@ -163,15 +199,15 @@ pre code .eq-note { grid-column: 1 / -1; min-height: 1lh; }
 <body>
 <header><div class="bar">
 <button id="menu" aria-controls="side" aria-expanded="false">目录</button><a class="brand" href="#home">从一手牌开始</a>
-<div class="controls"><button id="minus" aria-label="减小字号">A−</button><button id="plus" aria-label="放大字号">A+</button><a href="https://github.com/tannxin/holdem-course">GitHub ↗</a></div>
+<div class="controls"><button id="lookup" aria-haspopup="dialog" aria-controls="dictionary">查词</button><button id="minus" aria-label="减小字号">A−</button><button id="plus" aria-label="放大字号">A+</button><a href="https://github.com/tannxin/holdem-course">GitHub ↗</a></div>
 </div><div id="progress"></div></header>
 <div class="layout"><div id="shade" hidden></div>
 <aside id="side"><div class="searchbox"><input type="search" id="find" placeholder="搜章节、牌例或术语" aria-label="搜索全书"></div>
-<nav><a href="#home">书封与导读</a><h3>第一篇　读懂一手牌</h3><a href="#01"><b>01</b>从发牌到摊牌</a><a href="#02"><b>02</b>七张里挑五张</a><a href="#03"><b>03</b>加到多少，谁还能加，谁能拿池</a><h3>第二篇　算清一次决定</h3><a href="#04"><b>04</b>从两张底牌到一组范围</a><a href="#05"><b>05</b>从数补牌到精确概率</a><a href="#06"><b>06</b>跟这 30 个大盲值不值</a><a href="#07"><b>07</b>下注能让谁弃牌</a><a href="#08"><b>08</b>河牌还能多赢多少</a><h3>第三篇　把四条街连起来</h3><a href="#09"><b>09</b>翻前入池，先看身后还有谁</a><a href="#10"><b>10</b>再加注怎样改变一手牌</a><a href="#11"><b>11</b>翻牌发出后，谁想把底池做大</a><a href="#12"><b>12</b>转牌落下，先想一张河牌</a><a href="#13"><b>13</b>河牌上的最后一笔钱</a><h3>第四篇　对手也在做决定</h3><a href="#14"><b>14</b>对手也在算这道题</a><a href="#15"><b>15</b>多人底池，多出来的那把椅子</a><h3>第五篇　心理战与读牌</h3><a href="#16"><b>16</b>怎样判断对手的牌风</a><a href="#17"><b>17</b>四类对手，四手牌</a><a href="#18"><b>18</b>下一手牌不欠你什么</a><h3>第六篇　换一种计分方式</h3><a href="#19"><b>19</b>锦标赛、短筹码与奖金结构</a><a href="#20"><b>20</b>两本一模一样的账</a><h3>第七篇　综合实战</h3><a href="#21"><b>21</b>遮住结果，重打一遍</a><h3>附录</h3><a href="#glossary"><b>A</b>术语与记号</a><a href="#formulas"><b>B</b>公式与速查表</a><a href="#review"><b>C</b>一页复盘纸</a><a href="#reading"><b>D</b>带着问题读原文</a></nav><div id="results" hidden></div></aside>
+<nav><a href="#home">书封与导读</a><a href="#00"><b>开卷</b>德州扑克术语</a><h3>第一篇　读懂一手牌</h3><a href="#01"><b>01</b>从发牌到摊牌</a><a href="#02"><b>02</b>七张里挑五张</a><a href="#03"><b>03</b>加到多少，谁还能加，谁能拿池</a><h3>第二篇　算清一次决定</h3><a href="#04"><b>04</b>从两张底牌到一组范围</a><a href="#05"><b>05</b>从数补牌到精确概率</a><a href="#06"><b>06</b>跟这 30 个大盲值不值</a><a href="#07"><b>07</b>下注能让谁弃牌</a><a href="#08"><b>08</b>河牌还能多赢多少</a><h3>第三篇　把四条街连起来</h3><a href="#09"><b>09</b>翻前入池，先看身后还有谁</a><a href="#10"><b>10</b>再加注怎样改变一手牌</a><a href="#11"><b>11</b>翻牌发出后，谁想把底池做大</a><a href="#12"><b>12</b>转牌落下，先想一张河牌</a><a href="#13"><b>13</b>河牌上的最后一笔钱</a><h3>第四篇　对手也在做决定</h3><a href="#14"><b>14</b>对手也在算这道题</a><a href="#15"><b>15</b>多人底池，多出来的那把椅子</a><h3>第五篇　心理战与读牌</h3><a href="#16"><b>16</b>怎样判断对手的牌风</a><a href="#17"><b>17</b>四类对手，四手牌</a><a href="#18"><b>18</b>下一手牌不欠你什么</a><h3>第六篇　换一种计分方式</h3><a href="#19"><b>19</b>锦标赛、短筹码与奖金结构</a><a href="#20"><b>20</b>两本一模一样的账</a><h3>第七篇　综合实战</h3><a href="#21"><b>21</b>遮住结果，重打一遍</a><h3>附录</h3><a href="#glossary"><b>A</b>术语与记号</a><a href="#formulas"><b>B</b>公式与速查表</a><a href="#review"><b>C</b>一页复盘纸</a><a href="#reading"><b>D</b>带着问题读原文</a></nav><div id="results" hidden></div></aside>
 <main tabindex="-1">
 <article data-page="home">
 <div class="cover">
-<div class="edition">六人桌无限注德州扑克</div>
+<div class="edition">中文教材</div>
 <h1>从一手牌开始</h1><div class="sub">德州扑克的数学与决策</div>
 <div class="deal" aria-label="底牌黑桃 A，黑桃 Q。公共牌方块 Q、黑桃 8、梅花 3、黑桃 6、红桃 2">
 <div class="pair"><i>A♠</i><i>Q♠</i></div>
@@ -180,12 +216,13 @@ pre code .eq-note { grid-column: 1 / -1; min-height: 1lh; }
 <div class="coverline">七篇　　二十一章　　一百道练习</div>
 </div>
 <div class="intro">
-<p>河牌发完，大盲第三次敲了敲桌面。你拿着一对 Q，底池里有 21.5 个大盲。过牌、下 12，还是下 20？</p>
-<p>第一次见到这手牌，你只需算清 21.5 是怎么来的。等到第 13 章，我们再来数对方肯付钱的牌。最后一章，你会带着一条新消息重做这道题。对面那个人，刚刚看见你诈唬。</p>
-<a class="begin" href="#01">翻开第一章　→</a> <a id="resume" hidden></a>
+<p>你手里有一张 Q，桌上又翻出一张 Q。对面的人也有一张 Q。两个人都有一对 Q，谁赢？</p>
+<p>先跟着发一手牌，看看余下几张怎么比。往后遇到陌生的说法，点页顶的“查词”，读完解释还能回到原处。</p>
+<a class="begin" href="#00">开卷　德州扑克术语　→</a> <a id="resume" hidden></a>
 </div>
 <h2>选一条读法</h2>
 <div class="routes">
+<a href="#01"><small>01</small>从发牌到摊牌<span>→</span></a>
 <a href="#05"><small>05</small>补牌、赔率与下注的期望值<span>→</span></a>
 <a href="#09"><small>09</small>从翻前到河牌，逐街做决定<span>→</span></a>
 <a href="#16"><small>16</small>从入池和下注判断对手的牌风<span>→</span></a>
@@ -194,9 +231,1841 @@ pre code .eq-note { grid-column: 1 / -1; min-height: 1lh; }
 <a href="#formulas"><small>B</small>公式与速查表<span>→</span></a>
 <a href="#review"><small>C</small>一页复盘纸<span>→</span></a>
 </div>
-<p class="note">通常以六人桌、有效筹码 100 bb、无前注和无抽水为例。牌局和行为频率用于教学，题解可以逐题展开。浏览器会记住上次打开的章节。</p>
+<p class="note">通常以六人同桌、每人 100 个单位的筹码为例。牌局供练习用，题解可以逐题展开。浏览器会记住上次打开的章节。</p>
 </article>
-<article data-page="01" hidden><div class="eyebrow">第一篇　读懂一手牌　 /　第 1 章</div><h1>从发牌到摊牌</h1><p>你拿到 <span class="card">A♠</span> <span class="card">Q♠</span>。左边两人还没看牌就放了筹码，右边三人看完牌，依次弃牌。轮到你了。你想加到 2.5 个大盲，该放多少？大盲要跟，又该放多少？</p>
+<article data-page="00" hidden><div class="eyebrow">开卷</div><h1>德州扑克术语</h1><p>第一次读，先跟着发一手牌。查生词可直接翻到<a href="#00-1">分类词表</a>。</p>
+<p>桌子中央有一堆筹码，叫<strong>底池</strong>。怎样拿到它？其他人都放弃这手牌，你就赢了。若还有人跟你比大小，就看谁能凑出最好的五张牌。</p>
+<p>每人先拿两张只有自己能看的<strong>底牌</strong>。桌上最多再翻出五张，大家都能用，叫<strong>公共牌</strong>。选最好的五张时，自己的底牌可以用两张、一张，甚至一张也不用。</p>
+<p>♠ 是黑桃，♥ 是红桃，♦ 是方块，♣ 是梅花。点数从大到小排成 A、K、Q、J、T、9 到 2，T 代表 10。<strong><span class="card">A♠</span> <span class="card">Q♠</span></strong> 就是黑桃 A 和黑桃 Q。现在把这两张牌拿在手里。</p>
+<h2 id="00-0">跟着发一手牌</h2>
+<p>六个人围坐一桌。你面前有一枚标记座位的圆牌，叫<strong>庄家按钮</strong>。你坐的地方就叫<strong>按钮位</strong>。发牌前，你左边的两人依次放 0.5 和 1，叫<strong>小盲注</strong>和<strong>大盲注</strong>。两人简称小盲和大盲。</p>
+<p><strong>翻牌前</strong>，每人拿好两张底牌，桌上还没有公共牌。排在你前面的三人依次放弃，叫<strong>弃牌</strong>。你把要跟的数额从 1 提高到 2.5，叫<strong>加注</strong>。小盲弃牌。大盲已放了 1，再补 1.5 就跟你一样多，叫<strong>跟注</strong>。底池里有 2.5 + 2.5 + 0.5 = 5.5。</p>
+<p><strong>翻牌</strong>，一次翻出三张公共牌 <strong><span class="card">Q♦</span> <span class="card">8♠</span> <span class="card">3♣</span></strong>。对手敲敲桌面，暂时不放筹码，把决定交给你，这叫<strong>过牌</strong>。你的 <span class="card">Q♠</span> 和桌上最大的 <span class="card">Q♦</span> 凑成一对，叫<strong>顶对</strong>。你<strong>下注</strong> 2，对手跟 2。底池变成 9.5。</p>
+<p><strong>转牌</strong>，翻出第四张 <strong><span class="card">6♠</span></strong>。手里两张黑桃，桌上两张，再来一张就能凑成五张同花色的牌。现在还差一张，叫<strong>同花听牌</strong>。对手过牌，你下 6，他跟 6。底池变成 21.5。</p>
+<p><strong>河牌</strong>，翻出最后一张 <strong><span class="card">2♥</span></strong>。黑桃没来。对手过牌，你下 12，他跟 12。双方亮出底牌比大小，叫<strong>摊牌</strong>。他拿 <span class="card">Q♣</span> <span class="card">J♦</span>，也是一对 Q。</p>
+<p>你用 <span class="card">Q♠</span> 配桌上的 <span class="card">Q♦</span>，他用 <span class="card">Q♣</span> 配同一张 <span class="card">Q♦</span>。对子一样大，再比余下的三张。你选 <strong>A、8、6</strong>，他选 <strong>J、8、6</strong>。这三张叫<strong>踢脚牌</strong>。第一张 A 就赢了 J。底池是 21.5 + 12 + 12 = 45.5。扣掉自己投的 2.5 + 2 + 6 + 12 = 22.5，你净赢 23。</p>
+<p>再看最后一轮。对手<strong>过牌</strong>后还能跟你的 12。他若看到这笔下注就<strong>弃牌</strong>，你直接拿走原来的 21.5，连底牌都不用亮。</p>
+<p><a href="#01">读第 1 章，自己发一遍 →</a></p>
+<h2 id="00-1">按场景查词</h2>
+<p>一手牌的文字记录叫<strong>牌谱</strong>。例如“BTN 加到 2.5 bb，BB 跟”，读成“坐在按钮位的人加到两个半大盲，大盲位的人补齐”。大写 <strong>BB</strong> 指座位，小写 <strong>bb</strong> 是计量单位。</p>
+<ul class="topics"><li><a href="#00-2">一手牌的次序</a></li><li><a href="#00-3">座位与顺序</a></li><li><a href="#00-4">筹码与底池</a></li><li><a href="#00-5">轮到你时的动作</a></li><li><a href="#00-6">点数与牌谱记号</a></li><li><a href="#00-7">牌型与比大小</a></li><li><a href="#00-8">牌面与听牌</a></li><li><a href="#00-9">翻牌前的打法</a></li><li><a href="#00-10">翻牌后的打法</a></li><li><a href="#00-11">范围与读牌</a></li><li><a href="#00-12">概率与收益</a></li><li><a href="#00-13">均衡与策略</a></li><li><a href="#00-14">牌风与心理战</a></li><li><a href="#00-15">观察与统计</a></li><li><a href="#00-16">锦标赛</a></li></ul>
+<h2 id="00-2">一手牌的次序</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>德州扑克（Texas Hold’em）</td>
+<td>去掉大小王，用 52 张牌。每人两张底牌，最多五张公共牌，选最好的五张比大小</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>一手牌（Hand）</td>
+<td>从发牌到分完底池算一手。“我这手牌”也可以指手里的两张牌</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>牌局记录、牌谱（Hand History，HH）</td>
+<td>记下座位、筹码、发出的牌、每个人的动作和金额。未亮出的牌留空</td>
+<td><a href="#21">第 21 章</a></td>
+</tr>
+<tr>
+<td>我方、对手（Hero、Villain）</td>
+<td>牌谱里做决定的人常写 Hero，和他对局的人写 Villain</td>
+<td><a href="#21">第 21 章</a></td>
+</tr>
+<tr>
+<td>发牌员（Dealer）</td>
+<td>负责发牌和分池。专人发牌时，另用一枚圆牌标记轮到谁坐庄</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>底牌、起手牌（Hole Cards、Starting Hand）</td>
+<td>私下发给你的两张牌，如 <span class="card">A♠</span> <span class="card">Q♠</span>。讨论开局选牌时常说起手牌</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>公共牌、公牌（Community Cards）</td>
+<td>朝上发到桌面、供所有在局玩家共用的牌。按三张、一张、一张发出</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>烧牌（Burn Card）</td>
+<td>现场发每一批公共牌前，先把牌堆顶的一张扣到一旁，不能拿来比牌</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>街、下注轮（Street）</td>
+<td>一轮行动叫一条街。所有人都有机会行动后，全员过牌，或在局的人都跟齐或全下，这一轮就结束了</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>翻牌前、翻前（Preflop）</td>
+<td>每人已有两张底牌，公共牌还没发。此时进行第一轮行动</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>翻牌（Flop）</td>
+<td>最先亮出的三张公共牌，也指随后的那轮行动</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>转牌（Turn）</td>
+<td>第四张公共牌，也指随后的那轮行动</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>河牌（River）</td>
+<td>第五张公共牌，也指最后一轮行动。河牌发完，牌力就定了</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>翻牌后、翻后（Postflop）</td>
+<td>从翻牌起的三轮。单说“转河”只包括后两轮</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>后续发牌（Runout）</td>
+<td>后面依次发出的公共牌。翻牌后说“转河发了两张黑桃”，就是描述后续发牌</td>
+<td><a href="#05">第 5 章</a></td>
+</tr>
+<tr>
+<td>摊牌（Showdown）</td>
+<td>还有两人以上争池且下注结束，亮牌比大小。全下时可能先亮底牌再发完公牌</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>盖牌（Muck）</td>
+<td>把手牌扣着交回。例如允许盖牌时，看到对方亮出更大的牌，可以把输牌扣着交回</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="00-3">座位与顺序</h2>
+<p>六人桌按顺时针坐。翻牌前从枪口位开始，依次是 <strong>UTG → HJ → CO → BTN → SB → BB</strong>。翻牌后，从按钮左边起找第一位还能行动的人。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>位置（Position）</td>
+<td>相对于按钮坐在哪里，决定每轮谁先开口。牌谱里“说话”就是轮到谁做决定</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>按钮位、庄位（Button，BTN）</td>
+<td>桌上放庄家按钮的座位。正常每手顺时针移一位。翻牌后仍在局里时最后行动</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>小盲位（Small Blind，SB）</td>
+<td>六人桌按钮左边第一位，先交小盲注。若翻牌后还在局里且有筹码，最先行动</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>大盲位（Big Blind，BB）</td>
+<td>小盲左边一位，先交大盲注。翻前没人加注，轮到他仍可过牌或加注</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>枪口位、枪口（Under the Gun，UTG）</td>
+<td>六人桌大盲左边第一位，正常翻前最先行动。UTG+1 指紧接着的一位</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>中间位、劫位（Hijack，HJ）</td>
+<td>按钮往右数第二位。六人桌夹在 UTG 与 CO 之间</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>按钮右一位（Cutoff，CO）</td>
+<td>紧挨按钮右边。前面都弃牌时，身后只剩按钮和两个盲位</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>前位、中位、后位（EP、MP、LP）</td>
+<td>Early、Middle、Late Position。按翻前行动先后分组，后位通常指 CO 和 BTN</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>盲位、两盲（Blinds）</td>
+<td>小盲位和大盲位。“弃到两盲”指其他人都弃了，轮到小盲决定</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>身后（Players Behind）</td>
+<td>这一轮还排在你之后、能继续行动的人。身后有人，你跟注后仍可能被加注</td>
+<td><a href="#15">第 15 章</a></td>
+</tr>
+<tr>
+<td>有位置、后行动（In Position，IP）</td>
+<td>翻牌后相对某人较晚行动。按钮对大盲有位置，可以先看大盲怎么打</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>没位置、无位置（Out of Position，OOP）</td>
+<td>翻牌后相对某人先行动。三人局里，中间那位对前一家有位置，对后一家没位置</td>
+<td><a href="#15">第 15 章</a></td>
+</tr>
+<tr>
+<td>六人桌（6-max）</td>
+<td>最多坐六人。“满员六人桌”才说明这一手有六人拿牌</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>单挑、单挑桌（Heads-up，HU）</td>
+<td>只剩两人争池叫单挑。若开局就只有两人，按钮兼小盲，翻前先行动，翻后后行动</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>多人底池（Multiway Pot）</td>
+<td>三人或更多人仍有资格赢这个池。要靠别人弃牌直接赢池，得让他们全弃</td>
+<td><a href="#15">第 15 章</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="00-4">筹码与底池</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>筹码（Chip）</td>
+<td>记录投入和输赢的筹码有不同面额。下 10 指总面值 10，可能只用两枚 5</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>盲注、小盲注、大盲注（Blinds）</td>
+<td>看底牌前按座位交的强制注。写成 1/2，指小盲交 1、大盲交 2，都抵扣翻前跟注额</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>自愿盲注、抓盲（Straddle）</td>
+<td>有些常规桌允许看牌前另下活盲注。比如枪口先放 2 bb，通常从他左边开始行动，他仍可加注</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>大盲单位（bb）</td>
+<td>把一份大盲注当成 1 bb。盲注 1/2 时，100 bb 是 200 个筹码</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>前注（Ante）</td>
+<td>发牌前另交的筹码。和盲注都进底池，只有盲注抵扣翻前的跟注额</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>底池、池、彩池（Pot）</td>
+<td>这一手大家放到桌子中央争夺的筹码。弃牌的人先前交的钱也在里面</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>本轮投入（Street Contribution）</td>
+<td>只算这一轮已经放了多少。转牌投入 6，不抵扣河牌要跟的 12</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>后手、筹码量（Stack）</td>
+<td>还放在面前、能继续下注的筹码。带 100 进来，已经投了 6，后手剩 94</td>
+<td><a href="#08">第 8 章</a></td>
+</tr>
+<tr>
+<td>有效筹码、有效后手（Effective Stack）</td>
+<td>两人还能相互赢走的上限。你剩 80，他剩 35，两人之间有效后手就是 35</td>
+<td><a href="#08">第 8 章</a></td>
+</tr>
+<tr>
+<td>筹码深度、深码、短码（Deep Stack、Short Stack）</td>
+<td>用大盲衡量筹码量。相同盲注下，200 bb 比 20 bb 深，能留给后几轮的筹码更多</td>
+<td><a href="#10">第 10 章</a></td>
+</tr>
+<tr>
+<td>主池（Main Pot）</td>
+<td>有人用完筹码时，按最短那份切出的第一层。三人分别投 10、25、25，主池是 30</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>边池、旁池（Side Pot）</td>
+<td>超过短码能跟的部分另算。上例中两人各多投 15，这 30 只有他们能争</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>无人跟的部分（Uncalled Bet）</td>
+<td>你推 50，对手只剩 35 并全跟，其他人都弃牌。若此前各人投入相同，多出的 15 退给你</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>死钱（Dead Money）</td>
+<td>例如小盲弃牌后留下的 0.5，别人能赢走，他自己已经不能赢回</td>
+<td><a href="#15">第 15 章</a></td>
+</tr>
+<tr>
+<td>零头（Odd Chip）</td>
+<td>平分后多出的一枚最小筹码。第 3 章按锦标赛规则分配</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>净赢、净收益（Net Profit）</td>
+<td>收回的筹码扣除自己的投入。收回 45.5，自己投过 22.5，净赢 23</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>抽水（Rake）</td>
+<td>牌桌按规则收取的费用。池里 100，扣去 3，赢家实际拿到 97</td>
+<td><a href="#06">第 6 章</a></td>
+</tr>
+<tr>
+<td>买入（Buy-in）</td>
+<td>常规桌上指入座时换取筹码的金额，比赛中指为参赛支付的费用</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>常规桌、现金局（Cash Game）</td>
+<td>筹码按固定比率计价，通常每手结束后都能离桌结算。比赛则按名次等条件分奖</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>无限注（No-Limit Hold’em，NLHE）</td>
+<td>有下注或加注权时，最多可押上自己面前的全部筹码，也能超过底池</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>底池限注（Pot-Limit，PL）</td>
+<td>加注时先算补齐后的底池，再以它为加幅上限。原池 10，对手下 5，你补 5 后池为 20，最多加到 25</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>固定限注（Fixed Limit，FL）</td>
+<td>每轮规定下注和加注的单位。比如本轮每次加 2，就不能随意改成加 5</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="00-5">轮到你时的动作</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>行动（Action）</td>
+<td>轮到你时所做的选择。牌谱中的“过、下、跟、加、弃”各代表一个动作</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>过牌、让牌（Check，X）</td>
+<td>无需补钱时，暂时不下，把决定交给下一人。若后来有人下，你仍可跟、加或弃</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>下注（Bet，B）</td>
+<td>这一轮还没人下，你率先放筹码。翻前大盲已有一注，想抬高金额叫加注</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>跟注、跟（Call，C）</td>
+<td>补上自己和本轮最高投入的差额。只剩 3，面对 5，也可用这 3 全下跟注</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>加注、加（Raise，R）</td>
+<td>把本轮别人要跟的数额再提高。对手下 3，你提高到 10，就是加注</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>弃牌、盖掉（Fold，F）</td>
+<td>放弃这手牌，不能再赢这个池，先前投的筹码留在池里</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>全下、全押、推（All-in，Shove，Jam）</td>
+<td>把面前剩余筹码全部押上。可能是下注、跟注，也可能是加注</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>跟到、补跟（Call to）</td>
+<td>“跟到 10”指自己这轮累计投到 10。先前下过 3，现在只需补 7</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>加到、总额（Raise to）</td>
+<td>面对 3，“加到 10”指把本轮最高个人投入改成 10</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>加了多少、增量（Raise by）</td>
+<td>从 3 加到 10，增量是 7。若想多加 10，直接说“加到 13”最清楚</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>最小下注（Minimum Bet）</td>
+<td>翻牌后每轮首次完整下注至少 1 bb。筹码不足的人仍可全下</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>最小加注、完整加注（Min-raise、Full Raise）</td>
+<td>对方先下 6，至少加到 12 才是完整加注。若加到 15，增量为 9，下一人最少加到 24</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>不足额加注（Short All-in Raise）</td>
+<td>对方下 6，你只剩 8，全下到 8。增加的 2 不够一次完整加注</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>重开行动、重新开放加注权（Reopen the Betting）</td>
+<td>已行动过的人再轮到时，若累计面对至少一个完整增量，就又能加注</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>关闭行动、关门（Close the Action）</td>
+<td>你的跟注能让本轮结束，没人可以再加。若身后还坐着没行动的人，就没关门</td>
+<td><a href="#15">第 15 章</a></td>
+</tr>
+<tr>
+<td>弃到（Folded to）</td>
+<td>“弃到按钮”表示前面的人依次弃牌，现在轮到按钮位</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>入池、自愿入池（Enter the Pot）</td>
+<td>翻前主动跟注或加注，参加这手牌。只交了规定的盲注就弃牌，不算自愿入池</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>获跟、被跟（Get Called）</td>
+<td>你下注，对手跟了。说“获两家跟注”就是有两个人付到同样的价格</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>下注尺度、价格（Bet Sizing）</td>
+<td>一笔注有多大，常按下注前的底池来写。池里 20，下 10 是半池，下 20 是满池</td>
+<td><a href="#13">第 13 章</a></td>
+</tr>
+<tr>
+<td>3 倍、3x（Three Times）</td>
+<td>面对 3，加到 3 倍就是 9。“第三注”说的是下注顺序，金额未必是三倍</td>
+<td><a href="#10">第 10 章</a></td>
+</tr>
+<tr>
+<td>现场竞赛规则（Poker TDA）</td>
+<td>TDA 是扑克锦标赛总监协会的缩写。书中引用它的规则说明加注、亮牌和零头归属</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="00-6">点数与牌谱记号</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>点数（Rank）</td>
+<td>从大到小为 A、K、Q、J、T、9、8、7、6、5、4、3、2。A 还可以放在 2 前组成最小的顺子</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+<tr>
+<td>花色（Suit）</td>
+<td>黑桃 ♠、红桃 ♥、方块 ♦、梅花 ♣。写成字母分别是 s、h、d、c。As Qs 就是 <span class="card">A♠</span> <span class="card">Q♠</span></td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>同花色起手牌（Suited，s）</td>
+<td>AQs 指两张同花色的 A 和 Q，四种花色都可以。As Qs 特指两张黑桃</td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>不同花色、杂色（Offsuit，o）</td>
+<td>AQo 如 <span class="card">A♠</span> <span class="card">Q♦</span>。只写 AQ 时，同花色和不同花色都算。写 AA 则两张 A 必定不同花色</td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>另一张未指定（Ax、Qx）</td>
+<td>Ax 表示有一张 A，另一张暂不指定。“较弱的 Qx”只取配中 Q、仍然落后的那些牌</td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>加号（QQ+、KTs+）</td>
+<td>QQ+ 是 QQ、KK、AA。KTs+ 固定 K 和同花色，把另一张从 T 升到 Q，包括 KTs、KJs、KQs</td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>区间（A5s–A2s）</td>
+<td>两端都算。这里有 A5s、A4s、A3s、A2s。66–99 是 66、77、88、99</td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>起手牌表（Hand Matrix）</td>
+<td>13 行乘 13 列共 169 格。对角线上是对子，右上角是同花色，左下角是不同花色</td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>连张、同花连张（Connectors，Suited Connectors）</td>
+<td>两张点数相邻，如 87。若还是同一花色，如 <span class="card">8♥</span> <span class="card">7♥</span>，写作 87s</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>隔张（Gappers）</td>
+<td>两张之间空着点数。97 中间缺 8，是单隔张。96 中间缺 7 和 8，是双隔张</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>百老汇（Broadway）</td>
+<td>A K Q J T 组成的最大顺子。起手牌里说两张百老汇牌，指两张点数都在 T 到 A 之间</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+<tr>
+<td>车轮顺（Wheel）</td>
+<td>A 2 3 4 5，最小的顺子，按 5 高算。A 不能把 K 和 2 连起来</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="00-7">牌型与比大小</h2>
+<p>从两张底牌和五张公共牌里选最好的五张。下表按牌力从大到小排。先比牌型，同类再比点数，花色不分高低。T 代表 10。只写点数的例子，均假设花色不影响结果。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>同花顺（Straight Flush）</td>
+<td>五张同花色的连续牌，如 <span class="card">9♦</span> <span class="card">8♦</span> <span class="card">7♦</span> <span class="card">6♦</span> <span class="card">5♦</span>。比顶张大小</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+<tr>
+<td>四条（Four of a Kind，Quads）</td>
+<td>四张点数相同，如 7777K。先比四条，再比余下那张</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+<tr>
+<td>葫芦（Full House，Boat）</td>
+<td>三张同点数带一对。KKK77 赢 777KK，先比三张，再比对子</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+<tr>
+<td>同花（Flush）</td>
+<td>五张花色相同，如 <span class="card">A♣</span> <span class="card">J♣</span> <span class="card">8♣</span> <span class="card">5♣</span> <span class="card">3♣</span>。从大到小逐张比</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+<tr>
+<td>顺子（Straight）</td>
+<td>五个点数连续。AKQJT 最大，5432A 最小。QKA23 不算</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+<tr>
+<td>三条（Three of a Kind）</td>
+<td>三张点数相同，如 888AJ。先比三条，再比另外两张</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+<tr>
+<td>两对（Two Pair）</td>
+<td>两个不同点数的对子，如 QQ88A。先比大对，再比小对，最后比余下那张</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+<tr>
+<td>一对（One Pair）</td>
+<td>两张点数相同，如 QQAJ8。先比对子，再依次比另三张</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+<tr>
+<td>高牌（High Card）</td>
+<td>以上牌型都没有，按点数从大到小比。<span class="card">K♣</span> <span class="card">J♥</span> <span class="card">9♦</span> <span class="card">6♥</span> <span class="card">4♠</span> 读作“K 高”</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+</tbody></table></div>
+<p>牌型表有时列十行，因为把最大的同花顺单独列了出来。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>皇家同花顺（Royal Flush）</td>
+<td>同一花色的 A K Q J T，如 <span class="card">A♠</span> <span class="card">K♠</span> <span class="card">Q♠</span> <span class="card">J♠</span> <span class="card">T♠</span></td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+<tr>
+<td>踢脚牌（Kicker）</td>
+<td>也叫踢脚。对子相同就比余下的散牌。QQA86 靠 A 赢 QQJ86</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>平分底池（Split Pot，Chop）</td>
+<td>双方最好的五张一样大，平分各自有资格赢的底池。第六张不比</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+<tr>
+<td>公牌成牌（Playing the Board）</td>
+<td>最好的五张全在桌上。桌上 KK99A，拿 QJ 和拿 32 都用桌面两对带 A</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+<tr>
+<td>顶对（Top Pair，TP）</td>
+<td>一张底牌配中桌上最高点数。翻牌 Q 8 3，拿 QJ 就是顶对</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>中对（Middle Pair）</td>
+<td>一张底牌配中翻牌中间的点数。翻牌 Q 8 3，拿 A8 是中对，也叫第二对</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>底对（Bottom Pair）</td>
+<td>一张底牌配中桌上最低点数。翻牌 Q 8 3，拿 A3 是底对</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>顶对顶踢脚（Top Pair Top Kicker，TPTK）</td>
+<td>中顶对，另一张底牌又是最大的踢脚。翻牌 Q 8 3，拿 AQ</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>顶两对（Top Two Pair）</td>
+<td>两张底牌分别配中桌上最大的两个点数。翻牌 Q 8 3，拿 Q8</td>
+<td><a href="#12">第 12 章</a></td>
+</tr>
+<tr>
+<td>口袋对子（Pocket Pair，PP）</td>
+<td>也叫手对。两张底牌点数相同，如 <span class="card">8♣</span> <span class="card">8♦</span></td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>超对（Overpair）</td>
+<td>口袋对子比所有公共牌都大。翻牌 Q 8 3，拿 KK 或 AA</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>低于牌面的口袋对（Underpair）</td>
+<td>低于所有公共牌的手对。翻牌 Q 8 3，拿 22</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>暗三条（Set）</td>
+<td>也叫暗三。手里两张，桌上一张。拿 88 遇到 Q 8 3。拿 QQ 则是顶暗三</td>
+<td><a href="#05">第 5 章</a></td>
+</tr>
+<tr>
+<td>明三条（Trips）</td>
+<td>也叫明三。手里一张，桌上两张。拿 A8 遇到 Q 8 8</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>坚果牌（The Nuts）</td>
+<td>当前能组成的最大牌。翻牌 <span class="card">Q♦</span> <span class="card">8♠</span> <span class="card">3♣</span>，QQ 最大。新公牌可能改变答案</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+<tr>
+<td>反超（Overtake）</td>
+<td>新公牌让落后者领先。AQ 对 QJ，翻牌 Q 8 3，转牌 J 让 QJ 做成两对反超</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+<tr>
+<td>支配、被支配（Domination）</td>
+<td>KQ 支配 K9。两人都配中一对 K 时，9 往往输给 Q，俗称踢脚被盖住</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>对子被挤掉（Counterfeit）</td>
+<td>拿 44，桌上 8 8 5 K，河牌再来 5。最佳五张改用 8855K，手里的 44 用不上了</td>
+<td><a href="#02">第 2 章</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="00-8">牌面与听牌</h2>
+<p>先看桌上有哪些花色、哪些点数，再看自己的牌能补成什么。同一副翻牌可以同时有几种描述。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>牌面（Board）</td>
+<td>已经翻开的公共牌。描述花色、点数间距和重复情况，叫看牌面结构</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>彩虹面（Rainbow）</td>
+<td>翻牌三种花色，如 <span class="card">Q♦</span> <span class="card">8♠</span> <span class="card">3♣</span>。谁都至少还差两张才能成同花</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>双色面（Two-tone）</td>
+<td>翻牌两张同花色、一张不同，如 <span class="card">9♥</span> <span class="card">8♥</span> <span class="card">7♣</span></td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>单色面（Monotone）</td>
+<td>翻牌三张同花色，如 <span class="card">A♣</span> <span class="card">9♣</span> <span class="card">4♣</span>。手里再有两张梅花就成同花</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>公对（Paired Board）</td>
+<td>也叫对子面。公共牌有重复点数，如 <span class="card">K♣</span> <span class="card">K♦</span> <span class="card">4♠</span>，人人至少有一对 K</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>连通面（Connected Board）</td>
+<td>点数相近，容易连成顺子。如 9 8 7，拿 JT 已有顺子</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>干燥面（Dry Board）</td>
+<td>也叫干面。像 <span class="card">A♣</span> <span class="card">7♦</span> <span class="card">2♠</span>，很少有底牌只差一张就能成顺或成花</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>湿润面（Wet Board）</td>
+<td>也叫湿面。像 <span class="card">9♥</span> <span class="card">8♥</span> <span class="card">7♣</span>，很多底牌再来一张就能成顺或成花</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>动态牌面、动态性（Dynamic Board）</td>
+<td>许多后续牌会改变谁领先。<span class="card">9♥</span> <span class="card">8♥</span> <span class="card">7♣</span> 上再发 <span class="card">T♣</span>，手里有 J 就成顺</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>空白牌（Blank，Brick）</td>
+<td>对眼前对局影响很小的新公牌。AQ 对 QJ，翻牌 Q 8 3，转牌 6 不改两人的先后</td>
+<td><a href="#12">第 12 章</a></td>
+</tr>
+<tr>
+<td>高张、超张（Overcard）</td>
+<td>高于某个参照点数的牌。翻牌 9 6 2，手里的 A 和 K 都高于 9</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+</tbody></table></div>
+<p>数还差几张时，先分清想凑成某种牌型，还是想赢下这手牌。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>成牌（Made Hand）</td>
+<td>已有一对或更强的牌。拿 AQ 遇到 Q 8 3，已有顶对</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>听牌（Draw）</td>
+<td>还差后续公牌才能凑出目标牌型。一手牌可以已有顶对，同时还在等同花</td>
+<td><a href="#01">第 1 章</a></td>
+</tr>
+<tr>
+<td>同花听牌（Flush Draw，FD）</td>
+<td>也叫听花。手里和桌上共四张黑桃，再来一张黑桃就成同花</td>
+<td><a href="#05">第 5 章</a></td>
+</tr>
+<tr>
+<td>最大同花听牌（Nut Flush Draw，NFD）</td>
+<td>也叫坚果花听牌。拿 <span class="card">A♠</span> <span class="card">Q♠</span>，桌上 <span class="card">Q♦</span> <span class="card">8♠</span> <span class="card">3♣</span> <span class="card">6♠</span>，再来黑桃就成 A 高同花</td>
+<td><a href="#12">第 12 章</a></td>
+</tr>
+<tr>
+<td>顺子听牌（Straight Draw）</td>
+<td>也叫听顺。只差一张就能凑齐五个连续点数</td>
+<td><a href="#05">第 5 章</a></td>
+</tr>
+<tr>
+<td>两端顺听牌（Open-ended Straight Draw，OESD）</td>
+<td>也叫两头顺。拿 87，翻牌 K 6 5，来 4 或 9 都能接上，通常有八张</td>
+<td><a href="#05">第 5 章</a></td>
+</tr>
+<tr>
+<td>卡顺听牌（Gutshot Straight Draw，Gutshot）</td>
+<td>也叫卡顺、肚顺。拿 JT，翻牌 Q 8 3，只能靠中间的 9 补顺，通常有四张</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>双卡顺听牌（Double Gutshot）</td>
+<td>也叫双卡顺。有两处缺口。拿 T9，桌上 Q 8 3 6，来 J 补成 8 到 Q，来 7 补成 6 到 T</td>
+<td><a href="#12">第 12 章</a></td>
+</tr>
+<tr>
+<td>后门听牌（Backdoor Draw，Runner-Runner）</td>
+<td>转牌、河牌都得配合。翻牌时共三张黑桃，还得连来两张黑桃才成花，叫后门同花听牌（BDFD）</td>
+<td><a href="#05">第 5 章</a></td>
+</tr>
+<tr>
+<td>组合听牌（Combo Draw）</td>
+<td>一手牌有多种听法，常见的是同时听顺和花。拿 <span class="card">9♠</span> <span class="card">8♠</span>，翻牌 <span class="card">7♠</span> <span class="card">6♠</span> <span class="card">K♦</span>，<span class="card">T♠</span> 和 <span class="card">5♠</span> 两边都补，各只算一次</td>
+<td><a href="#05">第 5 章</a></td>
+</tr>
+<tr>
+<td>追死、听死（Drawing Dead）</td>
+<td>余下的牌怎么发都赢不了。拿 <span class="card">A♠</span> <span class="card">Q♠</span> 对 <span class="card">8♦</span> <span class="card">8♥</span>，桌上 <span class="card">Q♦</span> <span class="card">8♠</span> <span class="card">8♣</span> <span class="card">6♠</span>，即使再来黑桃也输给四条</td>
+<td><a href="#05">第 5 章</a></td>
+</tr>
+<tr>
+<td>落空听牌（Missed Draw）</td>
+<td>也叫没听中。等黑桃成花，河牌发了红桃，同花就落空了</td>
+<td><a href="#13">第 13 章</a></td>
+</tr>
+<tr>
+<td>补牌（Outs）</td>
+<td>能达到指定目标的未见牌。只见四张黑桃时，另九张都能补成同花</td>
+<td><a href="#05">第 5 章</a></td>
+</tr>
+<tr>
+<td>干净补牌（Clean Outs）</td>
+<td>也叫净补牌。对眼前的牌，这张能让你取得领先。若后面还要发牌，对手仍可能反超</td>
+<td><a href="#05">第 5 章</a></td>
+</tr>
+<tr>
+<td>脏补牌（Dirty Outs）</td>
+<td>让你成牌却仍可能输。拿 <span class="card">A♠</span> <span class="card">Q♠</span> 对 88，桌上 <span class="card">Q♦</span> <span class="card">8♠</span> <span class="card">3♣</span> <span class="card">6♠</span>，河牌 <span class="card">3♠</span> 给你同花，也给对方葫芦</td>
+<td><a href="#18">第 18 章</a></td>
+</tr>
+<tr>
+<td>未见牌（Unseen Cards）</td>
+<td>你还不知道的牌，包括别人扣着弃掉的牌。只看过两张底牌和三张翻牌，就有 47 张未见牌</td>
+<td><a href="#05">第 5 章</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="00-9">翻牌前的打法</h2>
+<p>读翻前牌谱时，先看有没有人跟进来，再看加过几次。翻前大盲算第一注，所以第一次加注已经是第二注。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开池加注（Open Raise，Open，Raise First In，RFI）</td>
+<td>简称开池。前面全弃，你第一个自愿入池，直接加到 2.5 bb</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>溜入（Limp）</td>
+<td>也叫跛入、平跟入池。翻前没人加注，只跟到 1 bb</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>率先溜入（Open Limp）</td>
+<td>前面全弃，你第一个跟到 1 bb。若直接加到 2.5 bb，就叫开池加注</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>随后溜入（Overlimp，Limp Behind）</td>
+<td>前面已经有人跟到 1 bb，你也只跟到 1 bb</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>补齐（Complete）</td>
+<td>没人加注时，小盲把已放的 0.5 bb 补到 1 bb</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>隔离加注（Isolation Raise，Iso-Raise）</td>
+<td>也叫隔离。有人溜入，你加到 4.5 bb，希望其他人弃牌，留下他单独打</td>
+<td><a href="#17">第 17 章</a></td>
+</tr>
+<tr>
+<td>溜入后跟注（Limp-Call）</td>
+<td>也叫跟入后跟加注。先跟到 1 bb，后面有人加到 4.5 bb，轮回你时再补 3.5 bb</td>
+<td><a href="#17">第 17 章</a></td>
+</tr>
+<tr>
+<td>溜入后再加注（Limp-Reraise）</td>
+<td>也叫跛入反加。先跟到 1 bb，等别人加到 4.5 bb，再加到 15 bb</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>偷盲（Blind Steal，Steal）</td>
+<td>也叫抢盲。前面全弃，后位或小盲加注，争取直接拿下盲注和前注</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>守盲、大盲防守（Blind Defense）</td>
+<td>盲位面对加注选择继续，跟注和再加注都算</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>反偷盲（Resteal）</td>
+<td>认为后位在抢盲，你用再加注反击，争取让他弃牌</td>
+<td><a href="#10">第 10 章</a></td>
+</tr>
+<tr>
+<td>平跟（Flat Call，Flat）</td>
+<td>面对加注只跟到对方的总额。按钮开到 2.5 bb，大盲补 1.5 bb</td>
+<td><a href="#10">第 10 章</a></td>
+</tr>
+<tr>
+<td>冷跟（Cold Call）</td>
+<td>本轮还没投过筹码，一次跟到别人加注后的金额。如 CO 开到 2.5 bb，按钮直接跟 2.5 bb</td>
+<td><a href="#15">第 15 章</a></td>
+</tr>
+<tr>
+<td>再跟入（Overcall）</td>
+<td>已有人跟了下注或加注，你也跟。按钮开到 3 bb，小盲跟，大盲再跟</td>
+<td><a href="#15">第 15 章</a></td>
+</tr>
+<tr>
+<td>再加注（Reraise）</td>
+<td>也叫反加。有人已加高价格，你把价格再抬高。每次写“加到多少”，记本轮总额</td>
+<td><a href="#03">第 3 章</a></td>
+</tr>
+<tr>
+<td>第三注（Three-Bet，3-bet）</td>
+<td>翻前大盲算第一注，按钮开到 2.5 bb 算第二注，大盲再加到 11 bb 是第三注</td>
+<td><a href="#10">第 10 章</a></td>
+</tr>
+<tr>
+<td>第四注（Four-Bet，4-bet）</td>
+<td>接上例，大盲加到 11 bb 后，按钮反加到 24 bb。数字表示第几道下注</td>
+<td><a href="#10">第 10 章</a></td>
+</tr>
+<tr>
+<td>第五注（Five-Bet，5-bet）</td>
+<td>接上例，按钮加到 24 bb 后，大盲再加到 100 bb。若大盲正好推完，叫 5-bet 全下</td>
+<td><a href="#10">第 10 章</a></td>
+</tr>
+<tr>
+<td>挤压加注（Squeeze，SQZ）</td>
+<td>也叫挤压。CO 开到 2.5 bb，按钮跟，大盲加到 13 bb。开池者和跟注者都得重新决定</td>
+<td><a href="#10">第 10 章</a></td>
+</tr>
+<tr>
+<td>跟注后反加（Backraise）</td>
+<td>CO 开池，你先跟。大盲挤压，轮回你时再加。和溜入后反加的区别在于第一笔跟的是加注</td>
+<td><a href="#10">第 10 章</a></td>
+</tr>
+<tr>
+<td>单次加注底池（Single-Raised Pot，SRP）</td>
+<td>翻前只加过一次，有人跟到翻牌。哪怕三个人跟，仍只算一次加注</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>再加注底池（Three-Bet Pot，3-bet Pot）</td>
+<td>也叫三注池。翻前有人下第三注，有人跟且没人再加。若第四注获跟且没人再加，就叫四注池</td>
+<td><a href="#10">第 10 章</a></td>
+</tr>
+<tr>
+<td>直接推（Open Shove，Open Jam）</td>
+<td>前面全弃，自己首次行动就把全部筹码推入，常见于剩余筹码很少的锦标赛</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="00-10">翻牌后的打法</h2>
+<p>看出手顺序和下注目的，同一注可以有两个名字。按钮翻前加注，翻牌拿顶对继续下，希望较弱的对子跟。这一注既是持续下注，也是价值下注。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>领打（Lead）</td>
+<td>也叫率先下注。比如大盲和按钮单挑，转牌发出，大盲先下 6 bb</td>
+<td><a href="#12">第 12 章</a></td>
+</tr>
+<tr>
+<td>持续下注（Continuation Bet，C-bet）</td>
+<td>也叫延续下注。按钮翻前最后加注，大盲跟。翻牌大盲过牌，按钮继续下</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>反主动下注、驴打（Donk Bet，Donk）</td>
+<td>大盲上街只跟了按钮的下注或加注，这一街却抢在按钮之前下注</td>
+<td><a href="#12">第 12 章</a></td>
+</tr>
+<tr>
+<td>跟着过牌（Check Back，Check Behind）</td>
+<td>对手过牌，你最后行动也过牌，本街结束</td>
+<td><a href="#12">第 12 章</a></td>
+</tr>
+<tr>
+<td>全员过牌、双方过牌（Check Through）</td>
+<td>本街所有人都过牌，底池没增加。翻牌如此，大家免费看转牌</td>
+<td><a href="#12">第 12 章</a></td>
+</tr>
+<tr>
+<td>延迟持续下注（Delayed C-bet，Delay）</td>
+<td>按钮翻前加注，翻牌双方过牌。转牌大盲又过，按钮这时才下</td>
+<td><a href="#12">第 12 章</a></td>
+</tr>
+<tr>
+<td>试探下注（Probe Bet，Probe）</td>
+<td>按钮翻前加注，翻牌双方过牌。转牌改由大盲先下。和驴打相比，上一街没人下注</td>
+<td><a href="#12">第 12 章</a></td>
+</tr>
+<tr>
+<td>趁过牌下注（Stab）</td>
+<td>对手过牌让出机会时出手。比如翻前加注者在翻牌先过，你原先只跟注，现在趁机下注</td>
+<td><a href="#12">第 12 章</a></td>
+</tr>
+<tr>
+<td>过牌跟注（Check-Call，x/c）</td>
+<td>同一街先过牌，别人下 2 bb，轮回你时跟 2 bb</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>过牌加注（Check-Raise，x/r）</td>
+<td>也叫过牌反加。先过牌，等对手下 2 bb，再加到 8 bb</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>过牌弃牌（Check-Fold，x/f）</td>
+<td>先过牌，面对对手下注时弃牌</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>第二枪、连打两枪（Double Barrel）</td>
+<td>翻牌下注被跟，转牌继续下注。转牌那一注叫第二枪</td>
+<td><a href="#12">第 12 章</a></td>
+</tr>
+<tr>
+<td>第三枪、连打三枪（Triple Barrel）</td>
+<td>同一人翻牌、转牌、河牌连续下注。第三枪可以是强牌收钱，也可以是诈唬</td>
+<td><a href="#17">第 17 章</a></td>
+</tr>
+<tr>
+<td>价值下注（Value Bet）</td>
+<td>也叫打价值、收价值。拿 AQ 在 Q 高牌面下注，希望 KQ、QJ 等更弱的牌跟</td>
+<td><a href="#13">第 13 章</a></td>
+</tr>
+<tr>
+<td>薄价值下注（Thin Value Bet）</td>
+<td>简称薄价值。对手肯跟的牌里，你赢的只比输的略多。若他再少跟几手弱牌，过牌可能更好</td>
+<td><a href="#13">第 13 章</a></td>
+</tr>
+<tr>
+<td>保护（Protection）</td>
+<td>领先时下注，让尚有机会反超的对手付钱或弃牌。如翻牌 Q 8 3 拿 99，不想让 KJ 免费看转牌</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>剥夺权益（Equity Denial）</td>
+<td>对手若弃牌，就失去后续反超的机会。上例里，KJ 弃掉后，即使转牌来 K 也赢不了池</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>诈唬（Bluff）</td>
+<td>也叫偷鸡。希望用下注或加注逼走比自己强的牌</td>
+<td><a href="#07">第 7 章</a></td>
+</tr>
+<tr>
+<td>纯诈唬（Pure Bluff）</td>
+<td>被跟便输，只能靠对手弃牌获利。如河牌没听成花，拿很小的高牌下注</td>
+<td><a href="#07">第 7 章</a></td>
+</tr>
+<tr>
+<td>半诈唬（Semi-Bluff）</td>
+<td>下注时希望对手弃牌，被跟后还有机会反超。如翻牌听花时加注</td>
+<td><a href="#07">第 7 章</a></td>
+</tr>
+<tr>
+<td>转成诈唬（Turn into a Bluff）</td>
+<td>手里的小对子过牌也可能赢，却选择下注，想赶走更大的对子</td>
+<td><a href="#07">第 7 章</a></td>
+</tr>
+<tr>
+<td>抓诈唬牌（Bluff Catcher）</td>
+<td>也叫抓鸡牌。能赢对方拿来诈唬的牌，却输给他拿来收钱的牌</td>
+<td><a href="#13">第 13 章</a></td>
+</tr>
+<tr>
+<td>抓诈唬（Bluff Catch）</td>
+<td>也叫抓鸡。判断对手有足够多的诈唬，拿只能赢诈唬的牌跟注</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>浮跟（Float）</td>
+<td>也叫漂浮跟注。当前牌弱仍跟一注，计划等对手下一街示弱时下注拿池</td>
+<td><a href="#12">第 12 章</a></td>
+</tr>
+<tr>
+<td>控池（Pot Control）</td>
+<td>用过牌或只跟不加来限制底池大小。比如拿第二对在转牌跟着过牌</td>
+<td><a href="#17">第 17 章</a></td>
+</tr>
+<tr>
+<td>慢打（Slow Play）</td>
+<td>拿到很强的牌，暂时过牌或只跟，给对方继续投入的机会</td>
+<td><a href="#17">第 17 章</a></td>
+</tr>
+<tr>
+<td>诱导诈唬（Induce a Bluff）</td>
+<td>简称诱诈。河牌拿最大同花先过牌，希望对方用原本会弃的弱牌主动下注</td>
+<td><a href="#17">第 17 章</a></td>
+</tr>
+<tr>
+<td>半池下注（Half-Pot Bet）</td>
+<td>下注前底池 60，下 30。四分之一池、三分之二池分别下 15、40</td>
+<td><a href="#06">第 6 章</a></td>
+</tr>
+<tr>
+<td>满池下注（Pot-Sized Bet，PSB）</td>
+<td>也叫打满池。底池 60，下 60</td>
+<td><a href="#06">第 6 章</a></td>
+</tr>
+<tr>
+<td>超池下注（Overbet）</td>
+<td>也叫过池。底池 60，下 90 是 1.5 倍池，下 120 是两倍池</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>推光（Jam，Shove）</td>
+<td>也叫推、打光。主动把后手全部押上。底池 60，只剩 20 时推光也只有三分之一池</td>
+<td><a href="#12">第 12 章</a></td>
+</tr>
+<tr>
+<td>几何下注（Geometric Bet Sizing）</td>
+<td>每街下当时底池的同一比例，若一路获跟，河牌刚好打完筹码</td>
+<td><a href="#12">第 12 章</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="00-11">范围与读牌</h2>
+<p>读牌时，先列出对手可能拿到的牌，再用已知牌和每一轮动作逐步缩小范围。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>读牌（Hand Reading）</td>
+<td>根据位置、下注大小、行动顺序和公共牌，估计对手手里还可能有哪些牌</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>牌路（Line）</td>
+<td>也叫行动路线。比如翻牌过牌跟注，转牌过牌跟注，河牌主动下注</td>
+<td><a href="#21">第 21 章</a></td>
+</tr>
+<tr>
+<td>组合（Combo）</td>
+<td>一种具体的两张底牌。<span class="card">A♠</span> <span class="card">K♥</span> 和 <span class="card">A♦</span> <span class="card">K♥</span> 都叫 AK，数牌时算两组</td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>权重、加权组合数（Weight、Weighted Combos）</td>
+<td>四组牌各有一半时候加注，看到加注后这四组共按 4 × 0.5 = 2 份算</td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>范围（Range）</td>
+<td>一组可能的底牌。比如某人的开池范围只含 AA、KK 和 AK</td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>开池范围（Opening Range）</td>
+<td>前面全弃时，自己会用来率先加注的那批牌。坐得越靠后，常能加入更多起手牌</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>继续范围（Continuing Range）</td>
+<td>面对下注后还会留下的牌，包括跟注和加注。只数跟注就会漏掉后者</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>跟注范围（Calling Range）</td>
+<td>在这个价格下只跟的牌。QJ 肯跟 12 却不肯跟 20，两种价格对应的范围就不同</td>
+<td><a href="#13">第 13 章</a></td>
+</tr>
+<tr>
+<td>价值范围（Value Range）</td>
+<td>为了让更弱牌跟注而下注或加注的那批牌</td>
+<td><a href="#13">第 13 章</a></td>
+</tr>
+<tr>
+<td>诈唬范围（Bluffing Range）</td>
+<td>希望逼走更强牌而出手的那批牌。河牌没听成花的牌中，只有真拿去下注的才算</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>宽范围（Wide Range）</td>
+<td>愿意用较多种牌做同一个动作。如按钮用约 45% 的起手组合开池</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>窄范围（Narrow Range）</td>
+<td>留下的牌种类较少。如只拿 AA、KK 再加注。也常说范围很紧</td>
+<td><a href="#10">第 10 章</a></td>
+</tr>
+<tr>
+<td>线性范围（Linear Range）</td>
+<td>从最强牌往下连续挑选。比如 AA、KK、QQ、JJ 都再加注</td>
+<td><a href="#10">第 10 章</a></td>
+</tr>
+<tr>
+<td>极化范围（Polarized Range）</td>
+<td>也叫两极化。用很强的牌和一批较弱的牌加注，把中间牌留作跟注</td>
+<td><a href="#10">第 10 章</a></td>
+</tr>
+<tr>
+<td>封顶范围（Capped Range）</td>
+<td>到这一步几乎没有最强的牌。若某人总用 AA、KK 再加注，他只跟时就可排除这两手</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>未封顶范围（Uncapped Range）</td>
+<td>仍可能有最强的一批牌。若某人也会拿暗三条只跟，看到跟注仍得给他留暗三条</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>范围优势（Range Advantage）</td>
+<td>双方可能的牌逐一配对，按出现机会计算，哪一边平均分到的底池份额更大</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>坚果优势（Nut Advantage）</td>
+<td>哪一边的范围里极强牌占比更高。平均更占优的一方未必也有更多极强牌</td>
+<td><a href="#11">第 11 章</a></td>
+</tr>
+<tr>
+<td>阻断牌（Blocker）</td>
+<td>也叫阻断张。只知道你拿着一张 <span class="card">A♠</span>，对手能有的 AA 就从六种减为三种，带 <span class="card">A♠</span> 的诈唬也被排除</td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>不阻断（Unblock）</td>
+<td>自己的底牌让对方某类牌保留更多可能。拿 <span class="card">Q♥</span> 而非 <span class="card">Q♠</span>，能留下对方 <span class="card">Q♠</span> <span class="card">J♠</span> 这手落空的同花听牌</td>
+<td><a href="#13">第 13 章</a></td>
+</tr>
+<tr>
+<td>空气牌（Air）</td>
+<td>当前很弱，摊牌几乎赢不了的牌。拿到空气牌也可以过牌放弃</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>摊牌价值（Showdown Value，SDV）</td>
+<td>即使不再下注，摊牌仍有机会赢。如小对子能赢过没听中的 A 高</td>
+<td><a href="#07">第 7 章</a></td>
+</tr>
+<tr>
+<td>边缘牌（Marginal Hand）</td>
+<td>处在两种选择分界处的牌。价格稍高，原本能跟的牌就可能该弃了</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="00-12">概率与收益</h2>
+<p>算式里的字母要看所在的例题。牌谱里 C 常指“跟注”这个动作，第 6 章算式里的 C 则是要补的金额。先用一笔账认清几个常用的字母。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>原底池（P）</td>
+<td>对手下注前，池里已有 60，记 P = 60</td>
+<td><a href="#06">第 6 章</a></td>
+</tr>
+<tr>
+<td>下注额（B）</td>
+<td>他现在下 30，记 B = 30。用 B 除以 P，得到 30/60，即半池</td>
+<td><a href="#06">第 6 章</a></td>
+</tr>
+<tr>
+<td>眼前可争的底池（D）</td>
+<td>对手的 30 已放进池里。轮到你，能争的有 D = 60 + 30 = 90</td>
+<td><a href="#06">第 6 章</a></td>
+</tr>
+<tr>
+<td>补跟额（C）</td>
+<td>这一轮你还没出过钱，跟注得出 C = 30。若下过 10，面对加到 30，只补 20</td>
+<td><a href="#06">第 6 章</a></td>
+</tr>
+<tr>
+<td>跟注后的底池（F）</td>
+<td>眼前有 90，再补 30，跟完共 F = 90 + 30 = 120。若这就是最后一注，按 120 分池</td>
+<td><a href="#06">第 6 章</a></td>
+</tr>
+<tr>
+<td>预计回收额（R）</td>
+<td>若以后还要下注，先从收回额里扣掉跟注后追加的筹码，再按概率取平均。算跟注的净收益时另减这次补的 C</td>
+<td><a href="#08">第 8 章</a></td>
+</tr>
+</tbody></table></div>
+<p>如果 120 里能分到四分之一，正好收回刚补的 30。要判断这一次跟注值不值，就得估计自己平均能分到多少。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>组合数（Combinations，C(n,k)）</td>
+<td>从 n 张不同的牌里选 k 张，不计先后。四张 A 选两张有 C(4,2) = 6 种</td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>概率（Probability）</td>
+<td>一件事发生的可能性。1,326 种等可能的起手牌里有 6 种 AA，发到 AA 的概率是 1/221</td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>频率（Frequency）</td>
+<td>一个动作占全部机会的比例。10 次里有 3 次下注，频率为 30%</td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>条件概率（Conditional Probability）</td>
+<td>已知一件事发生后，另一件事有多大可能。例如只看小盲已弃的那些局，大盲有几次也弃了</td>
+<td><a href="#15">第 15 章</a></td>
+</tr>
+<tr>
+<td>联合概率（Joint Probability）</td>
+<td>几件事都发生的概率。小盲弃 60%，小盲弃后大盲也弃 50%，两人都弃的概率为 30%</td>
+<td><a href="#15">第 15 章</a></td>
+</tr>
+<tr>
+<td>互斥事件（Mutually Exclusive Events）</td>
+<td>不能同时发生的结果，概率可以相加。“转牌就中”和“转牌没中、河牌才中”互斥</td>
+<td><a href="#05">第 5 章</a></td>
+</tr>
+<tr>
+<td>独立事件（Independent Events）</td>
+<td>知道一件事的结果，不改变另一件事的概率。每手重新洗匀，上一手拿 AA 不影响下一手拿 AA</td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>加权平均（Weighted Average）</td>
+<td>按每种情况出现的多少求平均。三次赢 10、一次输 10，平均每次赢 5</td>
+<td><a href="#06">第 6 章</a></td>
+</tr>
+<tr>
+<td>命中率（Hit Probability）</td>
+<td>后续发牌达到指定目标的概率。翻牌后还剩九张黑桃，下一张是黑桃的概率为 9/47，约 19%</td>
+<td><a href="#05">第 5 章</a></td>
+</tr>
+<tr>
+<td>四二法则（Rule of 4 and 2）</td>
+<td>也叫二四法则。补牌数乘二，粗估下一张命中的百分比。能看两张时乘四。补牌多时误差较大</td>
+<td><a href="#05">第 5 章</a></td>
+</tr>
+<tr>
+<td>独赢概率（Win Probability）</td>
+<td>单独赢下底池的概率，常简称胜率。平局另计。做成同花后仍可能输，成花概率和胜率要分开算</td>
+<td><a href="#05">第 5 章</a></td>
+</tr>
+<tr>
+<td>底池权益（Equity，e）</td>
+<td>简称权益。摊牌时平均分得的底池比例。两人对局中，赢 20%、平 12%，权益为 20% + 12%/2 = 26%</td>
+<td><a href="#06">第 6 章</a></td>
+</tr>
+<tr>
+<td>底池赔率（Pot Odds）</td>
+<td>也叫彩池赔率。眼前能赢的金额与补跟额之比。桌上已有 90，还要跟 30，赔率为 3 比 1</td>
+<td><a href="#06">第 6 章</a></td>
+</tr>
+<tr>
+<td>临界权益（Break-Even Equity）</td>
+<td>也叫跟注门槛。跟完直接摊牌时，补跟额除以跟完的底池。补 30 争 120，权益达到 25% 就打平</td>
+<td><a href="#06">第 6 章</a></td>
+</tr>
+<tr>
+<td>期望值（Expected Value，EV）</td>
+<td>各种结果按概率算出的平均净收益。三成机会净赢 90，七成净亏 30，EV 为 +6</td>
+<td><a href="#06">第 6 章</a></td>
+</tr>
+<tr>
+<td>正期望与负期望（Positive and Negative EV，+EV / −EV）</td>
+<td>从选定的起点算，平均赚钱为正，平均亏钱为负。若下注值 +6，过牌值 +12，过牌更好</td>
+<td><a href="#07">第 7 章</a></td>
+</tr>
+<tr>
+<td>沉没成本（Sunk Cost）</td>
+<td>之前已经付出、换个决定也退不回来的筹码。上轮投了 28，这轮要补 30，当前新增成本只有 30</td>
+<td><a href="#06">第 6 章</a></td>
+</tr>
+<tr>
+<td>弃牌率（Fold Frequency，f）</td>
+<td>对手面对某种下注时弃牌的比例。河牌面对半池与面对满池要分开记</td>
+<td><a href="#07">第 7 章</a></td>
+</tr>
+<tr>
+<td>弃牌权益（Fold Equity，FE）</td>
+<td>靠对手弃牌获得的收益机会。底池 60，对手弃 40%，直接拿池这一项给 EV 贡献 24，还要算被跟后的输赢</td>
+<td><a href="#07">第 7 章</a></td>
+</tr>
+<tr>
+<td>打平弃牌率（Break-Even Fold Frequency）</td>
+<td>纯诈唬至少要成功多少次才不亏。下 30 争 60，被跟必输，至少要对手弃 30/90，即三分之一</td>
+<td><a href="#07">第 7 章</a></td>
+</tr>
+<tr>
+<td>被跟时的权益（Equity When Called）</td>
+<td>只对愿意跟这一注的牌计算。对手有四手等可能的牌，其中一手会弃，就只算另三手</td>
+<td><a href="#07">第 7 章</a></td>
+</tr>
+<tr>
+<td>隐含赔率（Implied Odds）</td>
+<td>也叫潜在赔率。算跟注值不值时，把命中后有望从对方手里多赢的钱也算进去</td>
+<td><a href="#08">第 8 章</a></td>
+</tr>
+<tr>
+<td>反向隐含赔率（Reverse Implied Odds，RIO）</td>
+<td>也叫反向潜在赔率。中牌后仍然落后，可能再赔一注。例如追成九高顺，又跟注输给 J 高顺</td>
+<td><a href="#08">第 8 章</a></td>
+</tr>
+<tr>
+<td>原始权益（Raw Equity）</td>
+<td>假定双方不再下注，发完剩余公共牌就比大小，自己平均能分到的底池比例</td>
+<td><a href="#08">第 8 章</a></td>
+</tr>
+<tr>
+<td>权益实现率（Equity Realization，EQR）</td>
+<td>预计收回额先扣除自己后续追加的筹码，再除以直接摊牌的预计收回额。扣完剩 6，直接摊牌值 8，实现率为 75%</td>
+<td><a href="#08">第 8 章</a></td>
+</tr>
+<tr>
+<td>筹码底池比（Stack-to-Pot Ratio，SPR）</td>
+<td>也叫筹池比。两人剩余筹码中较小的一摞除以当前底池。双方各余 60，底池 20，SPR 为 3</td>
+<td><a href="#10">第 10 章</a></td>
+</tr>
+<tr>
+<td>收益增量（EV Difference，ΔEV）</td>
+<td>两个选择的期望值之差。下注平均得 17.90，过牌得 14.68，下注多赚 3.22</td>
+<td><a href="#13">第 13 章</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="00-13">均衡与策略</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>策略（Strategy）</td>
+<td>在各种可能局面下准备怎样行动，包括每个动作采用多大比例</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>纯策略（Pure Strategy）</td>
+<td>在同样的信息和局面下，总选同一个动作。例如某手牌在这里每次都下注</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>混合策略（Mixed Strategy）</td>
+<td>同一手牌在相同局面下按比例选不同动作。例如一半时候下注，一半时候过牌</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>无差异（Indifference）</td>
+<td>两个选择平均收益相同。跟注和弃牌的 EV 都为零时，跟或弃都一样</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>纳什均衡（Nash Equilibrium）</td>
+<td>每个人都按自己的策略打时，任何一人单独改变打法都无法提高平均收益</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>博弈论最优策略（Game Theory Optimal，GTO）</td>
+<td>也叫均衡打法。在给定规则下按均衡策略行动。单挑时，即使对手知道你的打法，也无法靠针对它把你的期望压到均衡值以下</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>剥削性打法（Exploitative Play）</td>
+<td>也叫针对性打法。发现对手面对半池下注弃牌过多，就增加诈唬。若他开始多跟，要重新判断</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>最佳应对（Best Response）</td>
+<td>假设对方打法固定，自己能取得最高平均收益的打法。若他总弃，原本摊牌必输的牌都可以下注</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>诈唬占比（Bluff Proportion）</td>
+<td>从所有下注中数诈唬。六组价值牌、两组诈唬牌下注，诈唬占 2/8 = 25%</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>诈唬与价值之比（Bluff-to-Value Ratio）</td>
+<td>同样八组下注，拿两组诈唬与六组价值相比，得到 2 比 6，即 1 比 3</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>空气牌出手率（Bluffing Frequency with Air）</td>
+<td>从所有摊牌几乎必输的候选牌中数下注次数。十组这样的牌只用两组诈唬，出手率为 20%</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>防守频率（Defense Frequency）</td>
+<td>面对下注时，跟注或加注的总比例。例如十次中跟五次、加一次，防守频率为 60%</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>最低防守频率（Minimum Defense Frequency，MDF）</td>
+<td>若对手纯诈唬遇到抵抗必输，让他无法单靠弃牌赚钱所需的防守比例。单挑面对半池时为 2/3</td>
+<td><a href="#14">第 14 章</a></td>
+</tr>
+<tr>
+<td>共同防守（Collective Defense）</td>
+<td>多人底池里，至少一人继续就能阻止下注者直接拿池。两人都弃的概率为 30%，共同防守率就是 70%</td>
+<td><a href="#15">第 15 章</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="00-14">牌风与心理战</h2>
+<p>阿哲和阿岚都愿意打很多手。阿哲喜欢跟，阿岚爱加注。一个“松”字只说清了第一件事。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>牌风（Playing Style）</td>
+<td>一个人反复表现出的选牌和行动习惯。看同样的位置、价格和人数，才容易比出差别</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>松紧（Loose、Tight）</td>
+<td>松的人愿意玩较多种起手牌，紧的人更挑牌。先看他愿不愿意进池</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>凶弱、主动性（Aggressive、Passive）</td>
+<td>决定继续时，凶的人常主动下或加，弱的人更常过或跟。被动的人也可能跟到底</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>松弱、松被动（Loose-Passive）</td>
+<td>玩得多，主动加注少。阿哲面对半池到六成池的河牌下注，12 次跟了 9 次，其中两次亮出第二对</td>
+<td><a href="#17">第 17 章</a></td>
+</tr>
+<tr>
+<td>紧弱、紧被动（Tight-Passive）</td>
+<td>选牌少，进池后也偏被动。老何能跟翻牌小注，却常在后两轮放弃</td>
+<td><a href="#17">第 17 章</a></td>
+</tr>
+<tr>
+<td>紧凶（Tight-Aggressive，TAG）</td>
+<td>选牌较严，拿到愿意打的牌时常主动加注。小满常在翻牌下注，到转牌却会停手</td>
+<td><a href="#17">第 17 章</a></td>
+</tr>
+<tr>
+<td>松凶（Loose-Aggressive，LAG）</td>
+<td>选牌宽，主动下注和加注也多。阿岚会连打三枪，最后一枪有时拿强牌，有时在诈唬</td>
+<td><a href="#17">第 17 章</a></td>
+</tr>
+<tr>
+<td>跟注站（Calling Station）</td>
+<td>面对下注经常拿弱牌跟，很少反加。要看他愿跟多大，肯跟四分之一池的人未必肯跟满池</td>
+<td><a href="#17">第 17 章</a></td>
+</tr>
+<tr>
+<td>极紧型玩家（Nit）</td>
+<td>很少入池，通常只用强牌继续。先排除样本太少、连续没拿到牌的情形</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>自愿入池率（Voluntarily Put Money in Pot，VPIP）</td>
+<td>翻前主动加钱的手数比例。跟或加都算。只交盲注就弃牌，或大盲过牌免费看翻牌，都不算</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>总入池率（Entry Frequency）</td>
+<td>第 9 章用它统计弃到小盲时，小盲补齐或加注的总比例。补齐 20%，加注 30%，合计 50%</td>
+<td><a href="#09">第 9 章</a></td>
+</tr>
+<tr>
+<td>翻前加注率（Preflop Raise，PFR）</td>
+<td>翻前至少加过一次的手数比例。同一手先跟再加，VPIP 和 PFR 各记一手</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>再加注率（3-bet 率，3-bet %）</td>
+<td>有机会做第三注 20 次，实际做了 5 次，记 25%。分母只算机会数</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>下注率（Bet Frequency）</td>
+<td>有机会下注时，实际下注的比例。10 次里下 8 次，只说明他常下，还不知道其中有几次诈唬</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>行为线索、马脚（Tell）</td>
+<td>某人拿不同牌时反复出现的动作差别。如他拿强牌时常把筹码数两次，诈唬时却很少数</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>长考、秒跟（Tank、Snap Call）</td>
+<td>前者想很久才行动，后者几乎立即跟注。要拿这个人平时的速度作比较</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>桌面形象（Table Image）</td>
+<td>别人眼中的你。刚看到你诈唬的人，下次可能更愿意跟。新入座的人没看过那手牌</td>
+<td><a href="#17">第 17 章</a></td>
+</tr>
+<tr>
+<td>反制、再调整（Counter-adjustment）</td>
+<td>你发现对方常弃，便多诈唬。他看到后变得爱跟，你就减少诈唬，多拿强牌下注</td>
+<td><a href="#17">第 17 章</a></td>
+</tr>
+<tr>
+<td>上头（Tilt）</td>
+<td>情绪改变了判断。刚输掉大池，下一手就把原计划弃掉的牌也拿去跟了</td>
+<td><a href="#18">第 18 章</a></td>
+</tr>
+<tr>
+<td>追损（Chasing Losses）</td>
+<td>为了尽快赢回上一手的损失，临时提高下注或放宽选牌条件</td>
+<td><a href="#18">第 18 章</a></td>
+</tr>
+<tr>
+<td>小概率反超、爆冷（Bad Beat）</td>
+<td>本来大幅领先，却输在很难发到的一张或几张牌上</td>
+<td><a href="#18">第 18 章</a></td>
+</tr>
+<tr>
+<td>强牌相撞（Cooler）</td>
+<td>双方的牌都强到很难弃，比如最后两人各有四条，较小的一方输了大池</td>
+<td><a href="#18">第 18 章</a></td>
+</tr>
+<tr>
+<td>赌徒谬误（Gambler’s Fallacy）</td>
+<td>以为连输几手，下一手就该轮到自己赢。每手重新洗匀，拿到 AA 的机会仍是 1/221</td>
+<td><a href="#04">第 4 章</a></td>
+</tr>
+<tr>
+<td>选择偏差（Selection Bias）</td>
+<td>只统计亮过底牌的诈唬，会漏掉对手弃牌、没能看到底牌的那些下注</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>结果偏差（Outcome Bias）</td>
+<td>看到河牌替自己赢了，就认定转牌跟得对。把河牌盖住，再算当时的决定</td>
+<td><a href="#18">第 18 章</a></td>
+</tr>
+<tr>
+<td>复盘（Hand Review）</td>
+<td>重看一手牌，按当时的信息逐轮写下选择和理由，最后核对结果</td>
+<td><a href="#21">第 21 章</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="00-15">观察与统计</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>似然比（Likelihood Ratio，LR）</td>
+<td>同一线索在两种情形下出现的概率之比。诈唬时长考 60%，下价值注时长考 30%，比值为 2</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>贝叶斯更新（Bayesian Updating）</td>
+<td>看见新线索后重算各种可能。原来诈唬与价值牌之比为 1 比 3，若诈唬时长考的概率是拿价值牌时的两倍，看到长考后改为 2 比 3</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>布里尔分数（Brier Score）</td>
+<td>检验概率预测。诈唬记 1，没诈唬记 0。预测概率与结果之差先平方再取平均，越低越好</td>
+<td><a href="#16">第 16 章</a></td>
+</tr>
+<tr>
+<td>每百手净收益（Big Blinds per 100 Hands，bb/100）</td>
+<td>也常叫百手赢率。500 手净赢 15 个大盲，即 3 bb/100。总手数包括弃掉的牌</td>
+<td><a href="#20">第 20 章</a></td>
+</tr>
+<tr>
+<td>样本量（Sample Size，n）</td>
+<td>用来计算的观察数。把一万手分成不重叠的百手组，按组分析时 n = 100</td>
+<td><a href="#20">第 20 章</a></td>
+</tr>
+<tr>
+<td>样本均值（Sample Mean）</td>
+<td>把记录相加后除以记录数。两组各一百手，先亏 7 再赢 13，平均每百手赢 3</td>
+<td><a href="#20">第 20 章</a></td>
+</tr>
+<tr>
+<td>方差、样本方差（Variance）</td>
+<td>衡量结果起伏的大小。算样本方差时，各组成绩减去均值，差值平方后相加，再除以组数减一</td>
+<td><a href="#20">第 20 章</a></td>
+</tr>
+<tr>
+<td>标准差、样本标准差（Standard Deviation，SD）</td>
+<td>方差开平方，单位和原成绩相同。百手成绩的样本方差为 250，标准差约 15.81 个大盲</td>
+<td><a href="#20">第 20 章</a></td>
+</tr>
+<tr>
+<td>标准误（Standard Error，SE）</td>
+<td>衡量样本均值会波动多少。100 个独立百手组，组间标准差 80，均值的标准误约 80/√100 = 8</td>
+<td><a href="#20">第 20 章</a></td>
+</tr>
+<tr>
+<td>置信区间（Confidence Interval，CI）</td>
+<td>用样本估计长期均值。以 95% 置信区间为例，满足假设时，反复取样算出的区间约有 95% 能覆盖真实均值</td>
+<td><a href="#20">第 20 章</a></td>
+</tr>
+<tr>
+<td>回撤（Drawdown）</td>
+<td>累计成绩从先前高点回落的幅度。从净赢 35 到净亏 10，回撤为 45</td>
+<td><a href="#20">第 20 章</a></td>
+</tr>
+<tr>
+<td>最大回撤（Maximum Drawdown，MDD）</td>
+<td>记录中最大的一次从高点到后来低点的跌幅。只记每百手末尾，可能漏掉组内更大的跌幅</td>
+<td><a href="#20">第 20 章</a></td>
+</tr>
+<tr>
+<td>全下调整收益（All-in Adjusted Winnings）</td>
+<td>全下亮牌后，按当时的权益替换实际分池结果，再扣投入。能去掉后续发牌的运气，仍保留恰好遇到哪手牌的影响</td>
+<td><a href="#20">第 20 章</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="00-16">锦标赛</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>意思与例子</th>
+<th>相关章节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>锦标赛（Tournament）</td>
+<td>用比赛筹码争名次，按名次分奖金。筹码翻倍，奖金期望未必翻倍</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>盲注级别（Blind Level）</td>
+<td>当前规定的小盲和大盲金额。记作 500/1,000 时，小盲 500，大盲 1,000</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>涨盲（Blind Increase）</td>
+<td>进入更高的盲注级别。大盲从 600 涨到 1,000，手中 12,000 筹码就从 20 bb 变成 12 bb</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>大盲前注（Big Blind Ante，BBA）</td>
+<td>大盲位一次代全桌交前注。例如大盲 1,000，前注也收 1,000，大盲位发牌前共付 2,000</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>短筹码（Short Stack）</td>
+<td>也叫短码。手里只剩较少的大盲数。剩 8 bb 时，翻前一次加注就可能用掉很大一部分筹码</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>推弃策略（Push/Fold）</td>
+<td>短码时把开局选择简化为两个动作，直接全下或者弃牌</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>面对全下跟或弃（Call or Fold）</td>
+<td>只剩两人，对手已经全下，你只能跟注或弃牌。一方推，另一方决定跟不跟，合起来简称推跟</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>覆盖（Cover）</td>
+<td>你的筹码至少和对方一样多，双方全下你能接下他全部筹码</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>多桌锦标赛（Multi-Table Tournament，MTT）</td>
+<td>分多桌同时开赛，随淘汰人数增加，逐步并桌，最后只剩一桌</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>坐满即开赛（Sit &amp; Go，SNG）</td>
+<td>人数到齐就开赛，常见的是单桌比赛</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>决赛桌（Final Table，FT）</td>
+<td>比赛最后一桌。若只剩三人，就是三人决赛阶段</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>钱圈（In the Money，ITM）</td>
+<td>已确保能拿奖金的名次范围。前两名有奖，剩两人时双方都已进钱圈</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>泡沫期（Bubble）</td>
+<td>也叫钱圈泡沫。即将进入有奖名次的阶段。例如还剩三人，只有前两名有奖</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>奖金跳级（Pay Jump）</td>
+<td>名次上升后保底奖金增加。冠军 60、亚军 40、季军 0，从第三升到第二多得 40</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>奖金结构（Payout Structure）</td>
+<td>各名次怎样分奖金。冠军独得 100，与前两名各得 50，会让同一手牌的跟注门槛不同</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>卫星赛（Satellite）</td>
+<td>以另一场比赛的参赛资格为奖品。发两张等值门票时，第一和第二拿到的奖励相同</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>筹码期望值（Chip Expected Value，cEV）</td>
+<td>只按筹码计算一个决定平均能多赢或少输多少。第 19 章那次跟注比弃牌平均多得 5.50 bb</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>奖金期望值（Monetary Expected Value，$EV）</td>
+<td>把各名次的奖金乘以相应概率再相加。同一次跟注虽能多赢筹码，平均奖金却比弃牌少 2.26</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>独立筹码模型（Independent Chip Model，ICM）</td>
+<td>根据每人的筹码估算各名次的概率，再换算成奖金期望。共 40 个筹码，手里有 10 个，模型估计夺冠机会为 25%</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+<tr>
+<td>风险溢价（Risk Premium，RP）</td>
+<td>按奖金算所需的胜率比只算筹码时多出的部分。无平局时，门槛从 43.48% 升到 72.06%，相差 28.58 个百分点</td>
+<td><a href="#19">第 19 章</a></td>
+</tr>
+</tbody></table></div>
+<p>英文别名可对照 <a href="https://www.pokerstars.com/poker/terms/">PokerStars 扑克词典</a>。现场的加注权和亮牌次序见 <a href="https://www.pokertda.com/view-poker-tda-rules/">Poker TDA 规则与实例</a>。</p>
+<footer><a href="#home">← 书封</a><a href="#01">第 1 章　从发牌到摊牌 →</a></footer></article>
+<article data-page="01" hidden><div class="eyebrow">第一篇　读懂一手牌　 /　第 1 章</div><h1>从发牌到摊牌</h1><p>第一次看牌谱，可以从<a href="#00">开卷的示例牌局</a>读起。</p>
+<p>你拿到黑桃 A 和黑桃 Q，写作 <span class="card">A♠</span> <span class="card">Q♠</span>。左边两人还没看牌就放了筹码，右边三人看完牌，依次弃牌。轮到你了。你想把价格提高到 2.5 个大盲，该放多少？已经交过大盲注的人要跟，又该放多少？</p>
 <p>把六枚硬币排成一圈，用一支笔当庄家按钮。边读边发牌，记下每个人放了多少筹码。</p>
 <h2>先认座位</h2>
 <p>德州扑克用一副去掉大小王的 52 张牌。点数从大到小写成 A、K、Q、J、T、9 到 2，T 代表 10。四种花色是黑桃 ♠、红桃 ♥、方块 ♦、梅花 ♣。<span class="card">A♠</span> <span class="card">Q♠</span> 读作黑桃 A、黑桃 Q。</p>
@@ -241,7 +2110,8 @@ pre code .eq-note { grid-column: 1 / -1; min-height: 1lh; }
 </tr>
 </tbody></table></div>
 <p>小写 <strong>bb</strong> 表示筹码单位，大写 <strong>BB</strong> 表示座位。盲注为 1 和 2 时，200 个筹码是 100 bb。盲注改为 5 和 10，100 bb 就是 1,000 个筹码。下文金额都用 bb 表示。</p>
-<p>本手各有 100 bb，无前注，不抽水。交完盲注，小盲剩 99.5，大盲剩 99。桌上供大家争夺的筹码叫<strong>底池</strong>，现在有 1.5 bb。盲注计入本轮投入。</p>
+<p>本手每人有 100 bb。交完盲注，小盲剩 99.5，大盲剩 99。桌上供大家争夺的筹码叫<strong>底池</strong>，现在有 1.5 bb。盲注计入本轮投入。</p>
+<p>有些牌局在盲注之外还要先交一笔筹码，叫<strong>前注</strong>。有些牌桌分池时会扣一笔费用，叫<strong>抽水</strong>。这手牌两项都没有。</p>
 <h2>轮到我时能做什么</h2>
 <p>从小盲起，顺时针每人发一张，绕两圈。每人拿到两张只有自己能看的<strong>底牌</strong>。随后最多发五张朝上的<strong>公共牌</strong>，所有在局的人都能用。</p>
 <p>轮到你，先算还差多少才能跟上。</p>
@@ -295,7 +2165,7 @@ pre code .eq-note { grid-column: 1 / -1; min-height: 1lh; }
 <p>若你也过牌，就直接发下一张公共牌，底池仍是 5.5。</p>
 <h3>转牌</h3>
 <p>再烧一张，翻出第四张公共牌 <strong><span class="card">6♠</span></strong>。牌面现在是 <span class="card">Q♦</span> <span class="card">8♠</span> <span class="card">3♣</span> <span class="card">6♠</span>。</p>
-<p>手里两张黑桃，桌上两张，再来一张就能凑成五张同花色。这手牌叫“顶对带同花听牌”。</p>
+<p>手里两张黑桃，桌上两张，再来一张就能凑成五张同花色的牌，叫<strong>同花</strong>。还差这一张，叫<strong>同花听牌</strong>。你已经有一对 Q，合起来就说“顶对带同花听牌”。</p>
 <p>BB 过牌，你下注 6，BB 跟注。每轮个人投入从零记起，BB 要放足 6。上一轮的 2 已在池里。底池变成 9.5 + 6 + 6 = 21.5。</p>
 <h3>河牌</h3>
 <p>最后烧一张，翻出第五张公共牌 <strong><span class="card">2♥</span></strong>。黑桃没来。BB 过牌，你下注 12，BB 跟注。五张公共牌已发完，双方跟齐，进入<strong>摊牌</strong>。</p>
@@ -387,7 +2257,7 @@ pre code .eq-note { grid-column: 1 / -1; min-height: 1lh; }
 <details><summary>第 3 题详解</summary><p>BB 补 13 − 4 = 9。只有转牌增加投入，底池为 5.5 + 2 × 13 = 31.5。BTN 共投 2.5 + 13 = 15.5，净赢 16 bb，正好是 BB 的 15.5 加 SB 的 0.5。</p>
 </details></section><section class="task"><p><strong>4.</strong> 翻牌有 SB、CO、BTN 三人。SB 过牌，CO 下 3，BTN 跟 3。发牌员要发转牌了，漏掉了什么？若漏掉的那位加到 10，后两位各需要再补多少才能跟上？</p>
 <details><summary>第 4 题详解</summary><p>CO 下注后，SB 仍要表态。若 SB 加到 10，先轮到 CO，再到 BTN。假设两人都跟，各补 10 − 3 = 7。这轮共新投 30 bb。</p>
-</details></section><footer><a href="#home">← 书封</a><a href="#02">第 2 章　七张里挑五张 →</a></footer></article>
+</details></section><footer><a href="#00">← 开卷　德州扑克术语</a><a href="#02">第 2 章　七张里挑五张 →</a></footer></article>
 <article data-page="02" hidden><div class="eyebrow">第一篇　读懂一手牌　 /　第 2 章</div><h1>七张里挑五张</h1><p>公共牌 <strong><span class="card">K♠</span> <span class="card">K♦</span> <span class="card">9♥</span> <span class="card">9♣</span> <span class="card">A♣</span></strong>。你拿 <span class="card">Q♠</span> <span class="card">J♠</span>，对手拿 <span class="card">3♦</span> <span class="card">2♦</span>。他看过你的牌，伸手要分一半底池。他有道理吗？</p>
 <p>桌上已有 K 和 9 两对，A 踢脚。想用手里的 Q，就得撤下一张。撤掉 K 或 9 会拆散一对，撤掉 A 会降低踢脚牌。两人最好的五张都是 K K 9 9 A，平分底池。</p>
 <p><strong>德州扑克只比最好的五张。</strong> 可以用两张底牌、一张底牌，也可以全用公共牌。花色决定能否成同花，花色之间不分高低。</p>
@@ -3953,7 +5823,8 @@ pre code .eq-note { grid-column: 1 / -1; min-height: 1lh; }
 <p>河牌底池 21.5。我下 12，想收 KQ、QJ 和部分 QT 的跟注。要改下 20，照目前的表还得多找四手愿意跟大注的差牌。我知道他看见过我的诈唬，还不知道他会为这件事多付多少钱。</p>
 </blockquote>
 </details></section><footer><a href="#20">← 第 20 章　两本一模一样的账</a><a href="#glossary">附录 A　术语与记号 →</a></footer></article>
-<article data-page="glossary" hidden><div class="eyebrow">附录　 /　附录 A</div><h1>术语与记号</h1><p>读到“BB 跟到 3 bb”，前两个大写字母告诉你谁在行动，后两个小写字母告诉你筹码的单位。下面按一手牌里会遇到的问题排列，表格右栏的章号可以回查原例。</p>
+<article data-page="glossary" hidden><div class="eyebrow">附录　 /　附录 A</div><h1>术语与记号</h1><p>第一次读请先翻<a href="#00">开卷　德州扑克术语</a>。这里把容易混淆的写法并排放在一起，方便复盘时对照。</p>
+<p>读到“BB 跟到 3 bb”，前两个大写字母告诉你谁在行动，后两个小写字母告诉你筹码的单位。下面按一手牌里会遇到的问题排列，表格右栏的章号可以回查原例。</p>
 <h2>谁先说话，筹码怎么算</h2>
 <div class="table"><table>
 <thead>
@@ -4769,6 +6640,12 @@ pre code .eq-note { grid-column: 1 / -1; min-height: 1lh; }
 <footer><a href="#review">← 附录 C　一页复盘纸</a><a href="#home">回到书封 ↑</a></footer></article>
 
 </main></div>
+<dialog id="dictionary" aria-labelledby="dictTitle">
+<div class="dictbar"><label id="dictTitle" for="word">查词</label><button id="dismiss">关闭</button></div>
+<input id="word" type="search" autocomplete="off" spellcheck="false" placeholder="输入中文、英文或缩写" autofocus>
+<p id="matches" role="status"></p>
+<div id="definitions"></div>
+</dialog>
 <template id="calculator">
 <div class="lab">
 <b class="labtitle"></b>
@@ -4951,14 +6828,109 @@ pre code .eq-note { grid-column: 1 / -1; min-height: 1lh; }
     });
     if(!results.childElementCount)results.textContent="没有找到，试试更短的词。";
   };
+  // The front matter supplies both the printed glossary and the quick lookup.
+  const glossary=byId("00");
+  const dictionary=one("#dictionary"), word=one("#word"), definitions=one("#definitions");
+  const normal=s=>s.normalize("NFKC").replace(/[\s’'‐‑–-]/g,"").toLowerCase();
+  const entries=[...glossary.querySelectorAll("tbody tr")].map(row=>{
+    const [title,body,link]=row.cells;
+    const name=title.textContent;
+    const aliases=name.split(/[（）、，/]/).map(x=>x.trim()).filter(Boolean);
+    return {name,body,link,aliases,keys:aliases.map(normal),heading:normal(name),definition:normal(body.textContent)};
+  });
+  // Recognise a starting-hand label even when the example in the book uses other ranks.
+  function handLabel(q){
+    const match=/^([akqjt2-9])([akqjt2-9])([so]?)(\+?)$/.exec(q);
+    if(!match)return;
+    const [,a,b,suit,plus]=match, ranks="akqjt98765432";
+    if(a===b && suit || ranks.indexOf(a)>ranks.indexOf(b))return;
+    const cards=ranks.toUpperCase();
+    const index=cards.indexOf(b.toUpperCase()), first=cards.indexOf(a.toUpperCase());
+    const description=a===b?"两张点数相同的底牌":suit==="s"?"两张底牌同花色":suit==="o"?"两张底牌不同花色":"两张底牌的花色不限";
+    const example=a===b?"口袋对子":suit==="s"?"同花色起手牌":suit==="o"?"不同花色":"组合";
+    const stop=plus?(a===b?0:first+1):index;
+    const labels=[];
+    for(let i=index;i>=stop;i--)labels.push((a===b?cards[i]:cards[first])+cards[i]+suit);
+    const label=cards[first]+cards[index]+suit+plus;
+    const meaning=plus?description+"，包括 "+labels.join("、"):description;
+    return {label,meaning,example:plus?"加号":example};
+  }
+  function define(){
+    const key=word.value.trim(), q=normal(key);
+    definitions.replaceChildren();
+    if(!q){
+      one("#matches").textContent="共 "+entries.length+" 条。也可以选中正文里的词，再点“查词”。";
+      for(const hint of ["过牌","跟注","BB","bb","BTN","AQs","顶对","3-bet","EV","松凶"]){
+        const button=document.createElement("button");
+        button.textContent=hint;
+        button.onclick=()=>{word.value=hint;define();word.focus();word.select()};
+        definitions.append(button);
+      }
+      const index=document.createElement("a");
+      index.href="#00-1";
+      index.textContent="按场景翻阅全部术语 →";
+      definitions.append(index);
+      return;
+    }
+    const hand=handLabel(q);
+    function rank(entry){
+      if(hand && entry.aliases.includes(hand.example))return -1;
+      if(entry.aliases.includes(key))return 0;
+      if(entry.keys.includes(q))return 1;
+      if(entry.keys.some(x=>x.startsWith(q)))return 2;
+      if(entry.heading.includes(q))return 3;
+      return entry.definition.includes(q)?4:5;
+    }
+    const hits=entries.map(e=>[e,rank(e)]).filter(([,r])=>r<5).sort((a,b)=>a[1]-b[1]);
+    one("#matches").textContent=hits.length?"找到 "+hits.length+" 条，词名相符的排在前面。":"没有找到。可以试试只输入一个词，如“加注”。";
+    if(hand){
+      const line=document.createElement("p");
+      line.textContent=hand.label+" 表示"+hand.meaning+"。";
+      definitions.append(line);
+    }
+    for(const [entry] of hits){
+      const item=document.createElement("section"), name=document.createElement("strong"), explanation=document.createElement("p");
+      name.textContent=entry.name;
+      explanation.innerHTML=entry.body.innerHTML;
+      item.append(name,explanation,entry.link.firstElementChild.cloneNode(true));
+      definitions.append(item);
+    }
+    definitions.scrollTop=0;
+  }
+  word.oninput=define;
+  dictionary.addEventListener("keydown",e=>{
+    if(e.key==="Escape" && !e.isComposing){e.preventDefault();dictionary.close()}
+  });
+  one("#lookup").onclick=()=>{
+    const selected=getSelection()?.toString().trim()||"";
+    word.value=selected.length<=36?selected:"";
+    define();
+    dictionary.showModal();
+    word.select();
+  };
+  one("#dismiss").onclick=()=>dictionary.close();
+  dictionary.addEventListener("click",e=>{
+    if(e.target.closest("a"))dictionary.close();
+    if(e.target!==dictionary)return;
+    const r=dictionary.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dictionary.close();
+  });
+  for(const h of [...glossary.querySelectorAll("h2")].slice(2)){
+    const back=document.createElement("a");
+    back.textContent="回到分类";
+    back.href="#00-1";
+    h.append(back);
+  }
   let current;
   function progress(){
     const length=document.documentElement.scrollHeight-innerHeight;
     one("#progress").style.width=(length>0?Math.min(100,100*scrollY/length):0)+"%";
   }
   function go(){
-    const next=byId(location.hash.slice(1))||pages[0];
-    current=next;
+    const target=location.hash.slice(1);
+    const heading=/^00-\d+$/.test(target) && document.getElementById(target);
+    current=heading?glossary:byId(target)||pages[0];
+    if(dictionary.open)dictionary.close();
     pages.forEach(p=>p.hidden=p!==current);
     const id=current.dataset.page;
     const active=one('nav a[href="#'+id+'"]');
@@ -4976,7 +6948,8 @@ pre code .eq-note { grid-column: 1 / -1; min-height: 1lh; }
     }
     document.title=current.querySelector("h1").textContent+(id==="home"?" · 德州扑克的数学与决策":" · 从一手牌开始");
     menu(false);
-    scrollTo(0,0);
+    if(heading)heading.scrollIntoView();
+    else scrollTo(0,0);
     progress();
   }
   document.addEventListener("click",e=>{

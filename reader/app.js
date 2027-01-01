@@ -173,14 +173,109 @@
     });
     if(!results.childElementCount)results.textContent="没有找到，试试更短的词。";
   };
+  // The front matter supplies both the printed glossary and the quick lookup.
+  const glossary=byId("00");
+  const dictionary=one("#dictionary"), word=one("#word"), definitions=one("#definitions");
+  const normal=s=>s.normalize("NFKC").replace(/[\s’'‐‑–-]/g,"").toLowerCase();
+  const entries=[...glossary.querySelectorAll("tbody tr")].map(row=>{
+    const [title,body,link]=row.cells;
+    const name=title.textContent;
+    const aliases=name.split(/[（）、，/]/).map(x=>x.trim()).filter(Boolean);
+    return {name,body,link,aliases,keys:aliases.map(normal),heading:normal(name),definition:normal(body.textContent)};
+  });
+  // Recognise a starting-hand label even when the example in the book uses other ranks.
+  function handLabel(q){
+    const match=/^([akqjt2-9])([akqjt2-9])([so]?)(\+?)$/.exec(q);
+    if(!match)return;
+    const [,a,b,suit,plus]=match, ranks="akqjt98765432";
+    if(a===b && suit || ranks.indexOf(a)>ranks.indexOf(b))return;
+    const cards=ranks.toUpperCase();
+    const index=cards.indexOf(b.toUpperCase()), first=cards.indexOf(a.toUpperCase());
+    const description=a===b?"两张点数相同的底牌":suit==="s"?"两张底牌同花色":suit==="o"?"两张底牌不同花色":"两张底牌的花色不限";
+    const example=a===b?"口袋对子":suit==="s"?"同花色起手牌":suit==="o"?"不同花色":"组合";
+    const stop=plus?(a===b?0:first+1):index;
+    const labels=[];
+    for(let i=index;i>=stop;i--)labels.push((a===b?cards[i]:cards[first])+cards[i]+suit);
+    const label=cards[first]+cards[index]+suit+plus;
+    const meaning=plus?description+"，包括 "+labels.join("、"):description;
+    return {label,meaning,example:plus?"加号":example};
+  }
+  function define(){
+    const key=word.value.trim(), q=normal(key);
+    definitions.replaceChildren();
+    if(!q){
+      one("#matches").textContent="共 "+entries.length+" 条。也可以选中正文里的词，再点“查词”。";
+      for(const hint of ["过牌","跟注","BB","bb","BTN","AQs","顶对","3-bet","EV","松凶"]){
+        const button=document.createElement("button");
+        button.textContent=hint;
+        button.onclick=()=>{word.value=hint;define();word.focus();word.select()};
+        definitions.append(button);
+      }
+      const index=document.createElement("a");
+      index.href="#00-1";
+      index.textContent="按场景翻阅全部术语 →";
+      definitions.append(index);
+      return;
+    }
+    const hand=handLabel(q);
+    function rank(entry){
+      if(hand && entry.aliases.includes(hand.example))return -1;
+      if(entry.aliases.includes(key))return 0;
+      if(entry.keys.includes(q))return 1;
+      if(entry.keys.some(x=>x.startsWith(q)))return 2;
+      if(entry.heading.includes(q))return 3;
+      return entry.definition.includes(q)?4:5;
+    }
+    const hits=entries.map(e=>[e,rank(e)]).filter(([,r])=>r<5).sort((a,b)=>a[1]-b[1]);
+    one("#matches").textContent=hits.length?"找到 "+hits.length+" 条，词名相符的排在前面。":"没有找到。可以试试只输入一个词，如“加注”。";
+    if(hand){
+      const line=document.createElement("p");
+      line.textContent=hand.label+" 表示"+hand.meaning+"。";
+      definitions.append(line);
+    }
+    for(const [entry] of hits){
+      const item=document.createElement("section"), name=document.createElement("strong"), explanation=document.createElement("p");
+      name.textContent=entry.name;
+      explanation.innerHTML=entry.body.innerHTML;
+      item.append(name,explanation,entry.link.firstElementChild.cloneNode(true));
+      definitions.append(item);
+    }
+    definitions.scrollTop=0;
+  }
+  word.oninput=define;
+  dictionary.addEventListener("keydown",e=>{
+    if(e.key==="Escape" && !e.isComposing){e.preventDefault();dictionary.close()}
+  });
+  one("#lookup").onclick=()=>{
+    const selected=getSelection()?.toString().trim()||"";
+    word.value=selected.length<=36?selected:"";
+    define();
+    dictionary.showModal();
+    word.select();
+  };
+  one("#dismiss").onclick=()=>dictionary.close();
+  dictionary.addEventListener("click",e=>{
+    if(e.target.closest("a"))dictionary.close();
+    if(e.target!==dictionary)return;
+    const r=dictionary.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dictionary.close();
+  });
+  for(const h of [...glossary.querySelectorAll("h2")].slice(2)){
+    const back=document.createElement("a");
+    back.textContent="回到分类";
+    back.href="#00-1";
+    h.append(back);
+  }
   let current;
   function progress(){
     const length=document.documentElement.scrollHeight-innerHeight;
     one("#progress").style.width=(length>0?Math.min(100,100*scrollY/length):0)+"%";
   }
   function go(){
-    const next=byId(location.hash.slice(1))||pages[0];
-    current=next;
+    const target=location.hash.slice(1);
+    const heading=/^00-\d+$/.test(target) && document.getElementById(target);
+    current=heading?glossary:byId(target)||pages[0];
+    if(dictionary.open)dictionary.close();
     pages.forEach(p=>p.hidden=p!==current);
     const id=current.dataset.page;
     const active=one('nav a[href="#'+id+'"]');
@@ -198,7 +293,8 @@
     }
     document.title=current.querySelector("h1").textContent+(id==="home"?" · 德州扑克的数学与决策":" · 从一手牌开始");
     menu(false);
-    scrollTo(0,0);
+    if(heading)heading.scrollIntoView();
+    else scrollTo(0,0);
     progress();
   }
   document.addEventListener("click",e=>{

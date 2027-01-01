@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>从一手牌开始 · 德州扑克的数学与决策</title>
-<meta name="description" content="用同一手 A♠ Q♠ 学习无限注德州扑克，从发牌、组合和数学推导读到心理战。含 21 章与 100 道练习。">
+<meta name="description" content="从一手牌认识德州扑克术语，学会读牌、算账和分析对手。含分类词表、21 章与 100 道练习。">
 <style>/*STYLE*/</style>
 </head>
 <body>
 <header><div class="bar">
 <button id="menu" aria-controls="side" aria-expanded="false">目录</button><a class="brand" href="#home">从一手牌开始</a>
-<div class="controls"><button id="minus" aria-label="减小字号">A−</button><button id="plus" aria-label="放大字号">A+</button><a href="https://github.com/tannxin/holdem-course">GitHub ↗</a></div>
+<div class="controls"><button id="lookup" aria-haspopup="dialog" aria-controls="dictionary">查词</button><button id="minus" aria-label="减小字号">A−</button><button id="plus" aria-label="放大字号">A+</button><a href="https://github.com/tannxin/holdem-course">GitHub ↗</a></div>
 </div><div id="progress"></div></header>
 <div class="layout"><div id="shade" hidden></div>
 <aside id="side"><div class="searchbox"><input type="search" id="find" placeholder="搜章节、牌例或术语" aria-label="搜索全书"></div>
@@ -19,7 +19,7 @@
 <main tabindex="-1">
 <article data-page="home">
 <div class="cover">
-<div class="edition">六人桌无限注德州扑克</div>
+<div class="edition">中文教材</div>
 <h1>从一手牌开始</h1><div class="sub">德州扑克的数学与决策</div>
 <div class="deal" aria-label="底牌黑桃 A，黑桃 Q。公共牌方块 Q、黑桃 8、梅花 3、黑桃 6、红桃 2">
 <div class="pair"><i>A♠</i><i>Q♠</i></div>
@@ -28,12 +28,13 @@
 <div class="coverline">七篇　　二十一章　　一百道练习</div>
 </div>
 <div class="intro">
-<p>河牌发完，大盲第三次敲了敲桌面。你拿着一对 Q，底池里有 21.5 个大盲。过牌、下 12，还是下 20？</p>
-<p>第一次见到这手牌，你只需算清 21.5 是怎么来的。等到第 13 章，我们再来数对方肯付钱的牌。最后一章，你会带着一条新消息重做这道题。对面那个人，刚刚看见你诈唬。</p>
-<a class="begin" href="#01">翻开第一章　→</a> <a id="resume" hidden></a>
+<p>你手里有一张 Q，桌上又翻出一张 Q。对面的人也有一张 Q。两个人都有一对 Q，谁赢？</p>
+<p>先跟着发一手牌，看看余下几张怎么比。往后遇到陌生的说法，点页顶的“查词”，读完解释还能回到原处。</p>
+<a class="begin" href="#00">开卷　德州扑克术语　→</a> <a id="resume" hidden></a>
 </div>
 <h2>选一条读法</h2>
 <div class="routes">
+<a href="#01"><small>01</small>从发牌到摊牌<span>→</span></a>
 <a href="#05"><small>05</small>补牌、赔率与下注的期望值<span>→</span></a>
 <a href="#09"><small>09</small>从翻前到河牌，逐街做决定<span>→</span></a>
 <a href="#16"><small>16</small>从入池和下注判断对手的牌风<span>→</span></a>
@@ -42,10 +43,16 @@
 <a href="#formulas"><small>B</small>公式与速查表<span>→</span></a>
 <a href="#review"><small>C</small>一页复盘纸<span>→</span></a>
 </div>
-<p class="note">通常以六人桌、有效筹码 100 bb、无前注和无抽水为例。牌局和行为频率用于教学，题解可以逐题展开。浏览器会记住上次打开的章节。</p>
+<p class="note">通常以六人同桌、每人 100 个单位的筹码为例。牌局供练习用，题解可以逐题展开。浏览器会记住上次打开的章节。</p>
 </article>
 <!--BOOK-->
 </main></div>
+<dialog id="dictionary" aria-labelledby="dictTitle">
+<div class="dictbar"><label id="dictTitle" for="word">查词</label><button id="dismiss">关闭</button></div>
+<input id="word" type="search" autocomplete="off" spellcheck="false" placeholder="输入中文、英文或缩写" autofocus>
+<p id="matches" role="status"></p>
+<div id="definitions"></div>
+</dialog>
 <template id="calculator">
 <div class="lab">
 <b class="labtitle"></b>
