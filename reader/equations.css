@@ -1,0 +1,14 @@
+/* 每行三列。运算符两边的空白保留在原文中，显示间距由网格统一控制。 */
+pre code .eq-grid {
+  display: grid;
+  grid-template-columns: max-content max-content max-content;
+  column-gap: .28em;
+  align-items: baseline;
+  width: max-content;
+  white-space: normal;
+}
+pre code .eq-left, pre code .eq-op { white-space: nowrap; }
+pre code .eq-left { text-align: right; }
+pre code .eq-op { text-align: center; }
+pre code .eq-right, pre code .eq-note { white-space: pre; }
+pre code .eq-note { grid-column: 1 / -1; min-height: 1lh; }

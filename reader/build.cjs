@@ -2,6 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 const { marked } = require("marked");
+const align = require("./equations.cjs");
 process.chdir(path.join(__dirname, ".."));
 const read = p => fs.readFileSync(p, "utf8");
 const groups = require("./parts.json");
@@ -18,10 +19,10 @@ for (const p of [...files,"README.md","reader/README.md","PLAN.md"]) {
     }
 }
 function format(text) {
-    return marked.parse(text).replaceAll(/href="\.\.\/chapters\/(\d+)\.md"/g,'href="#$1"')
+    return align(marked.parse(text)).replaceAll(/href="\.\.\/chapters\/(\d+)\.md"/g,'href="#$1"')
       .replaceAll("<table>",'<div class="table"><table>').replaceAll("</table>","</table></div>")
       .replace(/(<pre>[\s\S]*?<\/pre>|<[^>]+>)|([AKQJT2-9])([♠♥♦♣])/g, (m,html,r,s) =>
-         html || '<span class="card'+("♥♦".includes(s)?' red':'')+'">'+r+s+'</span>');
+         html || '<span class="card">'+r+s+'</span>');
 }
 function exerciseParts(s) {
     return s.trim().split(/\n(?=\*\*\d+\.)/).map((x,i)=>{
@@ -57,8 +58,8 @@ for (const [i, full] of md.entries()) {
     else links+='<a href="#home">回到书封 ↑</a>';
     body += '<article data-page="'+id+'" hidden><div class="eyebrow">'+group+'　 /　'+prefix+'</div><h1>'+name.join("　")+'</h1>'+html+links+'</footer></article>\n';
 }
-assert.equal(total,92);
-const out = read('reader/frame.html').replace('/*STYLE*/', () => read('reader/style.css'))
+assert.equal(total,100);
+const out = read('reader/frame.html').replace('/*STYLE*/', () => read('reader/style.css') + '\n' + read('reader/equations.css'))
    .replace('<!--INDEX-->',()=>nav).replace('<!--BOOK-->',()=>body)
    .replace('/*SCRIPT*/',()=>read('reader/app.js'));
 assert(!out.includes('href="../'),"阅读版仍有相对链接");

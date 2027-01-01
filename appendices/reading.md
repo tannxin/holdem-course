@@ -12,6 +12,11 @@
 - [How to solve toy games](https://blog.gtowizard.com/how-to-solve-toy-games/)。把第 14 章的纸片换成真牌。若一份打法声称是均衡，分别固定两边的策略，试另一边有没有单独改进的空间。
 - [ICM Basics](https://blog.gtowizard.com/icm-basics/)。第 19 章只改变一次奖金表，筹码分布和手牌全都保持不变。留意冠军独得全部奖金时，怎样退回筹码期望。
 
+## 看一位对手，先记录他有几次机会
+
+- [PokerStars · 四种常见牌风](https://www.pokerstars.com/poker/learn/lesson/other-poker-playing-styles/)和 [PokerTracker · 统计指标](https://docs.pokertracker.com/pt4/tutorials/the-hud/basic-hud-guide/)。对照第 16 章，解释为什么两个入池率相近的玩家，会给你的翻前加注带来不同压力。
+- [弃牌后还可以观察什么](https://www.pokerstars.com/poker/learn/strategies/five-things-to-look-for-in-a-hand-even-if-youve-folded/)。选一个座位记录行动。参照第 17 章，写出哪条新记录会让你换打法。
+
 ## 读心理研究，先看实验让人猜什么
 
 - Slepian 等，2013，[Quality of Professional Players’ Poker Hands Is Perceived Accurately From Arm Motions](https://www.columbia.edu/~ms4992/Publications/2013_Slepian-Young-Rutchick-Ambady_Poker_PychSci.pdf)。把研究中的视频剪裁、观察者和评分任务列出来，再比较第 16 章的长考练习。预测牌力与猜某次下注是否诈唬是两个不同的问题。

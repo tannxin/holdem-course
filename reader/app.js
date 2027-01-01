@@ -48,6 +48,91 @@
     const d=value(10,26),w=value(23,13);
     return "亚军得 "+(100-first)+"%，季军无奖。没有平局时，跟注门槛 "+pct(d/w)+"。按 100 个奖金单位计，跟注相对弃牌的奖金期望变化为 "+amount(w*e/100-d)+"。";
   });
+  const handPrompts = [
+    [["过牌","下 15","下 30"],"想想哪些较差的 Q 愿意跟两种价格。"],
+    [["过牌","下 14"],"数一数对手能扔掉几手比你大的牌。"],
+    [["下 3.5","过牌跟注","过牌弃牌"],"她拿较差的对子，自己会下吗？"],
+    [["下 30","推 60","过牌跟注","过牌加注"],"比较能收下的跟注、诱来的诈唬和补跟。"]
+  ];
+  const hands = byId("17");
+  const headings = [...hands.querySelectorAll("h2")].slice(0,4);
+  headings.forEach((title,i)=>{
+    const [moves,hint]=handPrompts[i];
+    let table=title.nextElementSibling;
+    while(table && !table.classList.contains("table")) table=table.nextElementSibling;
+    const action=document.createElement("div");
+    action.className="decide";
+    action.setAttribute("role","group");
+    action.setAttribute("aria-label",title.textContent+"，你的选择");
+    const note=document.createElement("p");
+    note.textContent=hint;
+    action.append(note);
+    const analysis=document.createElement("details");
+    analysis.className="hand-answer";
+    const summary=document.createElement("summary");
+    summary.textContent="看逐街分析和结果";
+    analysis.append(summary);
+    while(table.nextElementSibling && !table.nextElementSibling.matches("h2,h3")){
+      analysis.append(table.nextElementSibling);
+    }
+    table.after(action,analysis);
+    for(const move of moves) {
+      const button=document.createElement("button");
+      button.textContent=move;
+      button.setAttribute("aria-pressed","false");
+      button.onclick=()=>{
+        for(const b of action.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b===button));
+        analysis.open=true;
+        summary.textContent="我的选择 · "+move+"　/　逐街分析";
+      };
+      action.append(button);
+    }
+  });
+  const compare = one("#calculator").content.firstElementChild.cloneNode(true);
+  compare.querySelector("b").textContent="同一对 9，换个对手";
+  const knobs=[...compare.querySelectorAll("input")];
+  const presets=document.createElement("div");
+  presets.className="presets";
+  compare.querySelector("b").after(presets);
+  const options=[["对手是小满",7,1],["换成阿岚",7,6]];
+  const compareText=compare.querySelector(".answer");
+  function decide(){
+    const [c,b]=knobs.map(k=>Number(k.value));
+    knobs.forEach(k=>k.previousElementSibling.value=k.value+" 份");
+    const scores=[7*(c-4),12*(b-3),-17*b]; // units of 1/40 bb
+    const names=["下 3.5","过牌跟注","过牌弃牌"];
+    const best=Math.max(...scores);
+    const text=names.filter((_,k)=>scores[k]===best).join(" 或 ");
+    compareText.replaceChildren();
+    const winner=document.createElement("strong");
+    winner.textContent="按这组假设，选"+text+"。";
+    compareText.append(winner,document.createTextNode(" 以下为各打法相对双方过牌摊牌的收益。"));
+    const rows=document.createElement("div");
+    rows.className="payoffs";
+    names.forEach((name,k)=>{
+      const row=document.createElement("div"),value=document.createElement("b");
+      row.textContent=name;
+      if(scores[k]===best)row.className="best";
+      value.textContent=(scores[k]>0?"+":"")+(scores[k]/40).toFixed(3)+" bb";
+      row.append(value);
+      rows.append(row);
+    });
+    compareText.append(rows);
+    [...presets.children].forEach((btn,k)=>btn.setAttribute("aria-pressed",String(c===options[k][1]&&b===options[k][2])));
+  }
+  for (const [name,c,b] of options) {
+    const btn=document.createElement("button");
+    btn.textContent=name;
+    btn.onclick=()=>{knobs[0].value=c;knobs[1].value=b;decide()};
+    presets.append(btn);
+  }
+  knobs.forEach((input,i)=>{
+    input.parentElement.querySelector("span").textContent=i?"7 份未成牌中愿意诈唬的":"9 份较差对子中愿意跟的";
+    Object.assign(input,{min:0,max:i?7:9,step:1,value:i?1:7});
+    input.addEventListener("input",decide);
+  });
+  decide();
+  hands.querySelectorAll(".hand-answer")[2].append(compare);
   const mq=matchMedia("(max-width:920px)");
   function menu(open) {
     open=Boolean(open && mq.matches);
@@ -59,7 +144,7 @@
   one("#shade").onclick=()=>menu(false);
   mq.addEventListener("change",()=>menu(false));
   document.addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
-  let size=Number(load("size"))||18;
+  let size=Number(load("size"))||19;
   function resize(delta){
     size=Math.max(15,Math.min(24,size+delta));
     document.documentElement.style.setProperty("--size",size+"px");
@@ -129,13 +214,14 @@
       if(hit){
         const d=hit.closest("details"); if(d)d.open=true;
         hit.scrollIntoView({block:"center"});
-        hit.animate([{backgroundColor:"#f1dfa9"},{backgroundColor:"transparent"}],{duration:2400});
+        hit.animate([{backgroundColor:"#ddd"},{backgroundColor:"transparent"}],{duration:2400});
       }
     } else if(location.hash===a.hash)go();
     if(q){input.value="";input.oninput()}
     menu(false);
   });
   window.addEventListener("hashchange",go);
+  document.addEventListener("toggle",progress,true);
   window.addEventListener("scroll",progress,{passive:true});
   window.addEventListener("resize",progress);
   let collapsed=[];

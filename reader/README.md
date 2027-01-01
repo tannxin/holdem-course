@@ -11,6 +11,8 @@ npm test
 python3 -m unittest discover -s tests -v
 ```
 
-请修改 chapters 与 appendices 中的 Markdown 原稿。每章以一级标题开头，正文之后依次使用二级标题“练习”和“题解”，题号用粗体数字和英文句点。网页按相同的题号把答案折叠到题目下。Markdown 末尾 navigation 注释以下是 GitHub 阅读导航，网页另行生成前后篇链接。
+请修改 chapters 与 appendices 中的 Markdown 原稿。每章以一级标题开头，正文之后依次使用二级标题“练习”和“题解”，题号用粗体数字和英文句点。网页按相同的题号把答案折叠到题目下。第 17 章前四个二级标题各对应一手牌，第一张表是牌谱，表后至下一小节是可展开的分析。Markdown 末尾 navigation 注释以下是 GitHub 阅读导航，网页另行生成前后篇链接。
 
 构建时检查目录和引用的本地文件、章号、题号、习题与解答的配对和阅读版文件是否与源稿一致。Python 测试另行核对牌型、组合和数值。GitHub Pages 的发布目录为 main 分支下的 docs。改稿后须将更新的 docs/index.html 与原稿一起提交。
+
+排版使用设备本地的 Times New Roman 和宋体，macOS 对应 Songti SC，Windows 对应 SimSun。设备缺少指定字体时由浏览器回退。多行公式由 equations.cjs 和 equations.css 对齐。GitHub 直接显示 Markdown 时沿用平台字体。
